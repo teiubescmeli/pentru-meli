@@ -1,0 +1,3679 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>PENTRU MELI // 09</title>
+  <style>
+    :root {
+      --bg: #030305;
+      --obsidian: #0a070d;
+      --pink: #ff1774;
+      --pink-hot: #ff66a6;
+      --pink-deep: #6b052e;
+      --crimson: #b80d48;
+      --bone: #f8eff3;
+      --muted: #9e8f97;
+      --gold: #ffcc33;
+      --green-neon: #00e676;
+      --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--bone);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fundal Cyber-Industrial Grid + Aura (Zero consum GPU) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(255, 23, 116, 0.22) 0%, transparent 55%),
+        radial-gradient(circle at 15% 55%, rgba(140, 10, 62, 0.14) 0%, transparent 50%),
+        radial-gradient(circle at 88% 85%, rgba(255, 23, 116, 0.15) 0%, transparent 52%),
+        linear-gradient(rgba(255, 23, 116, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 23, 116, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Subtle CRT / Industrial Scanline Overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.14) 0px,
+        rgba(0, 0, 0, 0.14) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.45;
+    }
+
+    .stage {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: env(safe-area-inset-top) 20px env(safe-area-inset-bottom);
+      transition: opacity 0.85s var(--ease-spring), transform 0.85s var(--ease-spring);
+      z-index: 3;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .fade-out {
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+
+    @keyframes seismic-shake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      20% { transform: translate3d(-7px, 2px, 0) rotate(-0.6deg); }
+      40% { transform: translate3d(7px, -2px, 0) rotate(0.6deg); }
+      60% { transform: translate3d(-5px, 1px, 0) rotate(-0.4deg); }
+      80% { transform: translate3d(5px, -1px, 0) rotate(0.4deg); }
+    }
+
+    .shake-impact {
+      animation: seismic-shake 0.38s ease-in-out;
+    }
+
+    /* ================= STAGE 1: BIOMETRIC FACE ID VAULT ================= */
+    #auth-stage {
+      z-index: 30;
+      background: radial-gradient(circle at 50% 45%, #160914 0%, #030305 78%);
+      gap: 28px;
+      user-select: none;
+    }
+
+    .nonagram-wrap {
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nonagram-bg {
+      width: 100%;
+      height: 100%;
+      opacity: 0.22;
+      animation: slow-spin 36s linear infinite;
+    }
+
+    @keyframes slow-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .tag-top {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--pink-hot);
+      border: 1px solid rgba(255, 23, 116, 0.45);
+      border-radius: 999px;
+      padding: 8px 20px;
+      background: rgba(16, 9, 18, 0.9);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 0 24px rgba(255, 23, 116, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 10px var(--pink);
+      animation: blink-dot 1.2s infinite alternate;
+    }
+
+    @keyframes blink-dot {
+      from { opacity: 0.35; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1.2); }
+    }
+
+    .faceid-btn {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      background:
+        linear-gradient(155deg, rgba(28, 14, 27, 0.96), rgba(9, 6, 12, 0.99)) padding-box,
+        linear-gradient(135deg, #ff66a6, #ff1774, #590425) border-box;
+      border: 2px solid transparent;
+      border-radius: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.8),
+        0 0 42px rgba(255, 23, 116, 0.34);
+      transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease;
+    }
+
+    .faceid-btn:hover {
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.85), 0 0 56px rgba(255, 23, 116, 0.55);
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .faceid-btn:active {
+      transform: scale(0.93);
+    }
+
+    /* Laser scan beam inside Face ID button */
+    .faceid-laser {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ff85b8, #fff, #ff85b8, transparent);
+      box-shadow: 0 0 14px var(--pink), 0 0 24px var(--pink-hot);
+      top: 22%;
+      opacity: 0.65;
+      animation: laser-sweep 2.2s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    .faceid-btn.scanning .faceid-laser {
+      animation-duration: 0.65s;
+      opacity: 1;
+    }
+
+    @keyframes laser-sweep {
+      0%, 100% { top: 20%; }
+      50% { top: 78%; }
+    }
+
+    .faceid-icon {
+      width: 58px;
+      height: 58px;
+      stroke: var(--pink-hot);
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 10px rgba(255, 23, 116, 0.65));
+      z-index: 2;
+    }
+
+    .auth-title {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 15%, #ff7ab3 85%, #ff1774 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(255, 23, 116, 0.35));
+    }
+
+    .auth-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      text-transform: uppercase;
+      text-align: center;
+      min-height: 18px;
+      margin-top: 8px;
+    }
+
+    /* ================= STAGE 2: INTRO VIDEO ================= */
+    #video-stage {
+      z-index: 20;
+      background: #000;
+      padding: 0;
+      opacity: 0;
+    }
+
+    #video-stage.visible {
+      opacity: 1;
+    }
+
+    #intro-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #000;
+    }
+
+    /* ================= FLOATING SLIPKNOT AUDIO PILL ================= */
+    .music-pill {
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom) + 14px);
+      right: 14px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background:
+        linear-gradient(145deg, rgba(24, 12, 24, 0.96), rgba(9, 7, 13, 0.98)) padding-box,
+        linear-gradient(135deg, #ff66a6, #ff1774) border-box;
+      border: 1.5px solid transparent;
+      border-radius: 999px;
+      padding: 9px 16px;
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.8),
+        0 0 20px rgba(255, 23, 116, 0.35);
+      cursor: pointer;
+      transition: transform 0.22s var(--ease-spring);
+    }
+
+    .music-pill:active {
+      transform: scale(0.93);
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 13px;
+    }
+
+    .eq-bars span {
+      width: 2.5px;
+      height: 4px;
+      background: var(--pink-hot);
+      border-radius: 2px;
+      box-shadow: 0 0 6px var(--pink);
+    }
+
+    .music-pill.playing .eq-bars span:nth-child(1) { animation: eq 0.52s infinite alternate ease-in-out; }
+    .music-pill.playing .eq-bars span:nth-child(2) { animation: eq 0.38s infinite alternate ease-in-out 0.14s; }
+    .music-pill.playing .eq-bars span:nth-child(3) { animation: eq 0.62s infinite alternate ease-in-out 0.28s; }
+    .music-pill.playing .eq-bars span:nth-child(4) { animation: eq 0.44s infinite alternate ease-in-out 0.08s; }
+
+    @keyframes eq {
+      from { height: 3px; }
+      to { height: 13px; }
+    }
+
+    .music-label {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--bone);
+    }
+
+    /* ================= STAGE 3: SMOOTH SCROLL MAIN STAGE ================= */
+    #main-stage {
+      z-index: 10;
+      opacity: 0;
+      display: block;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding: calc(env(safe-area-inset-top) + 22px) 16px calc(env(safe-area-inset-bottom) + 100px);
+    }
+
+    #main-stage.visible {
+      opacity: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 444px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    /* Smooth Spring Scroll Reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translate3d(0, 32px, 0) scale(0.97);
+      transition:
+        opacity 0.85s var(--ease-spring),
+        transform 0.85s var(--ease-spring);
+      will-change: opacity, transform;
+    }
+
+    .reveal-on-scroll.in-view {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* ================= TOP INDUSTRIAL TELEMETRY BAR ================= */
+    .hud-top-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background:
+        linear-gradient(145deg, rgba(20, 12, 23, 0.92), rgba(9, 7, 13, 0.96)) padding-box,
+        linear-gradient(90deg, rgba(255, 23, 116, 0.5), rgba(255, 255, 255, 0.12), rgba(255, 23, 116, 0.5)) border-box;
+      border: 1px solid transparent;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      color: var(--bone);
+      user-select: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .hud-barcode {
+      display: inline-block;
+      width: 54px;
+      height: 11px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--pink) 0px,
+        var(--pink) 2px,
+        transparent 2px,
+        transparent 4px,
+        var(--bone) 4px,
+        var(--bone) 5px,
+        transparent 5px,
+        transparent 7px,
+        var(--pink-hot) 7px,
+        var(--pink-hot) 9px,
+        transparent 9px,
+        transparent 11px
+      );
+      opacity: 0.85;
+    }
+
+    /* ================= SHAKE PHONE 2X TO START EYELESS DECK ================= */
+    .shake-music-deck {
+      width: 100%;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 23, 116, 0.24), transparent 70%),
+        linear-gradient(155deg, rgba(28, 13, 26, 0.96), rgba(9, 7, 13, 0.99)) padding-box,
+        linear-gradient(135deg, #ff66a6, #ff1774, #4d0422) border-box;
+      border: 1.5px solid transparent;
+      padding: 20px 18px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow:
+        0 16px 38px rgba(0, 0, 0, 0.7),
+        0 0 32px rgba(255, 23, 116, 0.24);
+      transition: all 0.55s var(--ease-spring);
+    }
+
+    .shake-music-deck:active {
+      transform: scale(0.98);
+    }
+
+    .shake-music-deck.unlocked {
+      background:
+        linear-gradient(155deg, rgba(22, 13, 24, 0.94), rgba(9, 7, 13, 0.98)) padding-box,
+        linear-gradient(135deg, rgba(255, 23, 116, 0.45), rgba(255, 255, 255, 0.08)) border-box;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      padding: 14px 18px;
+    }
+
+    .shake-phone-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: rgba(255, 23, 116, 0.14);
+      border: 1px solid rgba(255, 23, 116, 0.42);
+      font-size: 26px;
+      box-shadow: 0 0 20px rgba(255, 23, 116, 0.25);
+      animation: wiggle-lr 1.05s infinite ease-in-out;
+    }
+
+    @keyframes wiggle-lr {
+      0%, 100% { transform: rotate(0deg) translateX(0); }
+      25% { transform: rotate(-18deg) translateX(-7px); }
+      75% { transform: rotate(18deg) translateX(7px); }
+    }
+
+    .shake-deck-title {
+      margin-top: 10px;
+      font-size: 14.5px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .shake-deck-sub {
+      margin-top: 5px;
+      font-size: 11.5px;
+      color: var(--pink-hot);
+      font-weight: 700;
+    }
+
+    .shake-pips {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .shake-pip {
+      width: 68px;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 23, 116, 0.38);
+      transition: all 0.35s var(--ease-bounce);
+    }
+
+    .shake-pip.active {
+      background: linear-gradient(90deg, var(--pink), var(--pink-hot));
+      box-shadow: 0 0 16px var(--pink);
+      transform: scaleY(1.25);
+    }
+
+    /* ================= HERO HEADER & SCULPTED 3D HEART ================= */
+    .header-block {
+      text-align: center;
+      width: 100%;
+      user-select: none;
+    }
+
+    .serial {
+      font-size: 10px;
+      letter-spacing: 0.36em;
+      color: var(--pink-hot);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      font-weight: 900;
+    }
+
+    .hero-name {
+      font-size: 58px;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      line-height: 0.98;
+      background: linear-gradient(180deg, #ffffff 18%, #ff7ab3 82%, #ff1774 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 8px 26px rgba(255, 23, 116, 0.48));
+    }
+
+    .hero-sub {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--bone);
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 23, 116, 0.38);
+      background: rgba(255, 23, 116, 0.11);
+      box-shadow: 0 0 20px rgba(255, 23, 116, 0.18);
+    }
+
+    .heart-viewport {
+      position: relative;
+      width: 264px;
+      height: 236px;
+      -webkit-perspective: 820px;
+      perspective: 820px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .heart-viewport:active {
+      cursor: grabbing;
+    }
+
+    .heart-glow {
+      position: absolute;
+      width: 235px;
+      height: 235px;
+      background: radial-gradient(circle, rgba(255, 23, 116, 0.42) 0%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .heart-orbit-ring {
+      position: absolute;
+      width: 226px;
+      height: 226px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(255, 102, 166, 0.55);
+      box-shadow: 0 0 22px rgba(255, 23, 116, 0.24);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .heart-orbit-ring-2 {
+      position: absolute;
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 23, 116, 0.35);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    #heart-3d {
+      position: relative;
+      width: 174px;
+      height: 174px;
+      -webkit-transform-style: preserve-3d;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .heart-slice {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .hero-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+      margin-top: -6px;
+    }
+
+    .stat-pill-box {
+      border-radius: 18px;
+      background:
+        linear-gradient(155deg, rgba(22, 13, 25, 0.94), rgba(10, 7, 14, 0.98)) padding-box,
+        linear-gradient(145deg, rgba(255, 23, 116, 0.38), rgba(255, 255, 255, 0.06)) border-box;
+      border: 1px solid transparent;
+      padding: 10px 6px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .stat-val {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--pink-hot);
+      letter-spacing: 0.06em;
+    }
+
+    .stat-lbl {
+      margin-top: 2px;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ================= ULTRA-SLEEK CYBER-OBSIDIAN CARDS ================= */
+    .sk-card {
+      width: 100%;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 23, 116, 0.11), transparent 58%),
+        linear-gradient(160deg, rgba(22, 13, 26, 0.96) 0%, rgba(8, 6, 12, 0.99) 100%) padding-box,
+        linear-gradient(145deg, rgba(255, 102, 166, 0.48), rgba(255, 23, 116, 0.18) 45%, rgba(255, 255, 255, 0.07) 100%) border-box;
+      border: 1.5px solid transparent;
+      padding: 22px 18px;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 22px 48px rgba(0, 0, 0, 0.72);
+    }
+
+    /* Top Glowing Crown Bar inside every card */
+    .sk-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 22%;
+      right: 22%;
+      height: 2.5px;
+      background: linear-gradient(90deg, transparent, var(--pink-hot), #fff, var(--pink-hot), transparent);
+      border-radius: 999px;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .section-tag {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--pink-hot);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+      padding-bottom: 11px;
+      border-bottom: 1px solid rgba(255, 23, 116, 0.18);
+    }
+
+    .sec-title-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sec-led {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 8px var(--pink);
+      flex-shrink: 0;
+    }
+
+    .tag-pill {
+      background: rgba(255, 23, 116, 0.16);
+      border: 1px solid rgba(255, 23, 116, 0.42);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 9.5px;
+      font-weight: 900;
+      color: var(--bone);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .love-letter {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--bone);
+    }
+
+    .love-letter strong {
+      color: var(--pink-hot);
+      font-weight: 800;
+    }
+
+    /* ================= 9 REASONS (HOLOGRAPHIC SCRATCH + APROBAT) ================= */
+    .reasons-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .reasons-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .reason-item {
+      position: relative;
+      border-radius: 22px;
+      background:
+        linear-gradient(145deg, rgba(19, 12, 24, 0.96), rgba(9, 7, 13, 0.99)) padding-box,
+        linear-gradient(135deg, rgba(255, 23, 116, 0.36), rgba(255, 255, 255, 0.06)) border-box;
+      border: 1px solid transparent;
+      padding: 15px 15px;
+      overflow: hidden;
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.3s ease;
+    }
+
+    .reason-item.approved {
+      background:
+        linear-gradient(145deg, rgba(46, 14, 32, 0.96), rgba(14, 8, 17, 0.99)) padding-box,
+        linear-gradient(135deg, #ff66a6, #ff1774) border-box;
+      box-shadow: 0 0 24px rgba(255, 23, 116, 0.26);
+    }
+
+    .reason-inner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .reason-num {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--pink-hot);
+      background: rgba(255, 23, 116, 0.16);
+      border: 1px solid rgba(255, 23, 116, 0.42);
+      border-radius: 14px;
+      padding: 6px 8px;
+      min-width: 36px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .reason-body {
+      flex: 1;
+    }
+
+    .reason-title {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--bone);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .approve-btn {
+      background: rgba(255, 23, 116, 0.16);
+      border: 1px solid var(--pink);
+      border-radius: 999px;
+      color: var(--pink-hot);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      padding: 5px 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.25s var(--ease-bounce);
+    }
+
+    .approve-btn:active {
+      transform: scale(0.9);
+    }
+
+    .reason-item.approved .approve-btn {
+      background: linear-gradient(180deg, #ff3d8b, #e0005a);
+      color: #fff;
+      border-color: #ff85b8;
+      box-shadow: 0 0 16px rgba(255, 23, 116, 0.6);
+    }
+
+    .reason-desc {
+      margin-top: 6px;
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 21px;
+      touch-action: none;
+      cursor: crosshair;
+      z-index: 4;
+      transition: opacity 0.45s ease;
+    }
+
+    .scratch-canvas.cleared {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .all-approved-banner {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: linear-gradient(90deg, rgba(255, 23, 116, 0.22), rgba(255, 102, 166, 0.14));
+      border: 1px solid var(--pink);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #fff;
+      box-shadow: 0 0 22px rgba(255, 23, 116, 0.25);
+    }
+
+    /* ================= 10 THINGS I LOVE ABOUT HER ================= */
+    .ten-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .love-chip {
+      border-radius: 22px;
+      background:
+        linear-gradient(155deg, rgba(20, 13, 25, 0.94), rgba(10, 8, 14, 0.99)) padding-box,
+        linear-gradient(145deg, rgba(255, 23, 116, 0.3), rgba(255, 255, 255, 0.05)) border-box;
+      border: 1px solid transparent;
+      padding: 14px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.22s var(--ease-bounce), box-shadow 0.25s ease;
+    }
+
+    .love-chip:active {
+      transform: scale(0.93);
+    }
+
+    .love-chip.liked {
+      background:
+        linear-gradient(155deg, rgba(42, 14, 30, 0.95), rgba(13, 9, 17, 0.99)) padding-box,
+        linear-gradient(145deg, rgba(255, 102, 166, 0.65), rgba(255, 23, 116, 0.25)) border-box;
+      box-shadow: 0 8px 20px rgba(255, 23, 116, 0.14);
+    }
+
+    .chip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 900;
+      color: var(--pink-hot);
+      letter-spacing: 0.12em;
+    }
+
+    .chip-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--bone);
+      line-height: 1.3;
+    }
+
+    .chip-sub {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    /* ================= 3D GRILL + ȘPRIȚUL LU' MAMI ================= */
+    #grill-card {
+      transition: background 0.8s var(--ease-spring), box-shadow 0.8s var(--ease-spring);
+    }
+
+    #grill-card.green-ready {
+      background:
+        linear-gradient(160deg, #062b15 0%, #0d5228 100%) padding-box,
+        linear-gradient(145deg, #00e676, #00a152) border-box;
+      box-shadow: 0 0 42px rgba(0, 230, 118, 0.36);
+    }
+
+    .grill-phase {
+      transition: opacity 0.6s var(--ease-spring), transform 0.6s var(--ease-spring);
+    }
+
+    .grill-header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      background: rgba(255, 23, 116, 0.16);
+      border: 1px solid rgba(255, 23, 116, 0.5);
+      border-radius: 999px;
+      color: var(--bone);
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring), background 0.2s ease;
+    }
+
+    .mini-btn:active {
+      transform: scale(0.92);
+    }
+
+    .grill-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.48;
+      margin-bottom: 12px;
+    }
+
+    .trays-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tray-box {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      background: rgba(8, 7, 11, 0.9);
+      padding: 10px;
+      min-height: 88px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tray-label {
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .tray-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      min-height: 42px;
+    }
+
+    .tray-mic {
+      width: 50px;
+      height: 18px;
+      border-radius: 9px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.65), inset 0 2px 3px rgba(255, 255, 255, 0.28);
+    }
+
+    .tray-mic:active {
+      transform: scale(0.9);
+    }
+
+    .tray-mic.raw {
+      background: linear-gradient(180deg, #e37b88 0%, #b84958 65%, #822b37 100%);
+      border: 1px solid rgba(255, 180, 190, 0.35);
+    }
+
+    .tray-mic.cooked {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          transparent 0px,
+          transparent 8px,
+          rgba(20, 7, 3, 0.75) 8px,
+          rgba(20, 7, 3, 0.75) 11px
+        ),
+        linear-gradient(180deg, #7d381c 0%, #4f200d 65%, #2b1006 100%);
+      border: 1px solid rgba(255, 160, 110, 0.3);
+      cursor: default;
+    }
+
+    .mustard-blob {
+      width: 32px;
+      height: 20px;
+      border-radius: 50% 45% 55% 40%;
+      background: radial-gradient(circle at 35% 35%, #ffe066, #d99b00);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.6);
+      margin-left: auto;
+      position: relative;
+    }
+
+    .mustard-blob::after {
+      content: "MUȘTAR";
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 7px;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .grill-stage-3d {
+      width: 100%;
+      height: 225px;
+      perspective: 820px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      background: radial-gradient(circle at 50% 60%, rgba(255, 85, 26, 0.2), transparent 70%);
+      border: 1px solid rgba(255, 23, 116, 0.26);
+    }
+
+    .grill-rig {
+      width: 254px;
+      height: 150px;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(48deg) rotateZ(-10deg) translateY(-8px);
+    }
+
+    .grill-box {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 40%, #ff5e1a 0%, #991f00 35%, #1a0d0a 75%),
+        radial-gradient(circle at 72% 62%, #ff7722 0%, #801800 40%, #140b09 80%);
+      border: 4px solid #3a353d;
+      box-shadow: 0 0 30px rgba(255, 85, 26, 0.5);
+      transform-style: preserve-3d;
+    }
+
+    .grill-coals {
+      position: absolute;
+      inset: 4px;
+      background-image:
+        radial-gradient(circle, rgba(255, 190, 60, 0.85) 2px, transparent 3px),
+        radial-gradient(circle, rgba(255, 70, 20, 0.9) 3px, transparent 5px);
+      background-size: 26px 22px, 34px 28px;
+      background-position: 0 0, 12px 10px;
+      animation: coals-glow 1.8s infinite alternate ease-in-out;
+    }
+
+    @keyframes coals-glow {
+      from { opacity: 0.55; }
+      to { opacity: 1; }
+    }
+
+    .grill-wall-front {
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      bottom: -32px;
+      height: 32px;
+      background: linear-gradient(180deg, #2b272e 0%, #121014 100%);
+      border: 1px solid #48424d;
+      transform-origin: top;
+      transform: rotateX(-90deg);
+    }
+
+    .grill-wall-right {
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      right: -32px;
+      width: 32px;
+      background: linear-gradient(90deg, #221f24 0%, #0f0d11 100%);
+      border: 1px solid #3c3740;
+      transform-origin: left;
+      transform: rotateY(90deg);
+    }
+
+    .grill-leg {
+      position: absolute;
+      width: 8px;
+      height: 42px;
+      background: #1b181d;
+      border: 1px solid #3c3740;
+      transform-origin: top;
+      transform: rotateX(-90deg);
+    }
+
+    .leg-fl { bottom: -42px; left: 6px; }
+    .leg-fr { bottom: -42px; right: 6px; }
+    .leg-bl { top: 6px; left: 6px; }
+    .leg-br { top: 6px; right: 6px; }
+
+    .grill-grates {
+      position: absolute;
+      inset: 2px;
+      transform: translateZ(12px);
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(215, 215, 225, 0.85) 0px,
+        rgba(130, 130, 140, 0.9) 2px,
+        transparent 2px,
+        transparent 11px
+      );
+      pointer-events: none;
+    }
+
+    .grill-slots {
+      position: absolute;
+      inset: 12px 14px;
+      transform: translateZ(20px);
+      transform-style: preserve-3d;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .grill-slot {
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+
+    .mic-3d {
+      width: 90px;
+      height: 26px;
+      position: relative;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      transition: transform 0.45s var(--ease-spring);
+    }
+
+    .mic-3d.flipped {
+      transform: rotateX(180deg);
+    }
+
+    .mic-3d.flip-hop {
+      transform: translateZ(26px) rotateX(90deg) scale(1.06);
+    }
+
+    .mic-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: 13px;
+      backface-visibility: visible;
+    }
+
+    .mic-core {
+      transform: translateZ(0px);
+      background: #4a1c14;
+      box-shadow: 0 6px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .mic-face-top {
+      transform: translateZ(5px);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.32);
+    }
+
+    .mic-face-bottom {
+      transform: translateZ(-5px) rotateX(180deg);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.32);
+    }
+
+    .mic-hud {
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      transform: translateX(-50%) rotateX(-38deg);
+      background: rgba(5, 5, 7, 0.94);
+      border: 1px solid rgba(255, 23, 116, 0.45);
+      border-radius: 8px;
+      padding: 2px 6px;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      color: var(--bone);
+      pointer-events: none;
+    }
+
+    .smoke-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .smoke-puff {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(230, 220, 225, 0.28) 0%, transparent 70%);
+      animation: smoke-rise 2.2s ease-out forwards;
+    }
+
+    @keyframes smoke-rise {
+      0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.6); }
+      25% { opacity: 0.7; }
+      100% { opacity: 0; transform: translate3d(14px, -95px, 0) scale(2.1); }
+    }
+
+    .grill-status-banner {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border: 1px solid rgba(255, 23, 116, 0.28);
+      border-radius: 16px;
+      background: rgba(255, 23, 116, 0.09);
+      font-size: 12px;
+      text-align: center;
+      color: var(--bone);
+      font-weight: 700;
+    }
+
+    /* PHASE 2: ȘPRIȚ MIXER (VIN + COLA + FIZZ BUBBLES) */
+    .spritz-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 0 4px;
+    }
+
+    .glass-wrap {
+      position: relative;
+      width: 116px;
+      height: 182px;
+      border: 3px solid rgba(255, 255, 255, 0.5);
+      border-top: none;
+      border-radius: 6px 6px 28px 28px;
+      background: rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      box-shadow:
+        inset 0 0 22px rgba(255, 255, 255, 0.16),
+        0 14px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    .glass-wrap::after {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      width: 10px;
+      height: 140px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.38), transparent);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .liquid-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 0%;
+      transition: height 0.6s var(--ease-spring);
+    }
+
+    .liquid-wine {
+      background: linear-gradient(180deg, #991337 0%, #4d0619 100%);
+      z-index: 1;
+    }
+
+    .liquid-cola {
+      background: linear-gradient(180deg, rgba(62, 30, 15, 0.92) 0%, rgba(24, 11, 5, 0.96) 100%);
+      z-index: 2;
+      mix-blend-mode: multiply;
+    }
+
+    .fizz-bubble {
+      position: absolute;
+      bottom: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.6);
+      z-index: 5;
+      pointer-events: none;
+      animation: fizz-up 1.2s ease-out forwards;
+    }
+
+    @keyframes fizz-up {
+      0% { opacity: 0.9; transform: translateY(0) scale(0.7); }
+      100% { opacity: 0; transform: translateY(-135px) scale(1.2); }
+    }
+
+    .ice-cube {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      z-index: 3;
+    }
+
+    .spritz-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .pour-btn {
+      border-radius: 18px;
+      padding: 13px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1.5px solid;
+      transition: transform 0.2s var(--ease-spring);
+    }
+
+    .pour-btn:active {
+      transform: scale(0.94);
+    }
+
+    .pour-wine {
+      background: rgba(142, 17, 50, 0.3);
+      border-color: #ff3366;
+      color: #ffadc2;
+    }
+
+    .pour-cola {
+      background: rgba(74, 37, 18, 0.42);
+      border-color: #c9773c;
+      color: #ffd6b3;
+    }
+
+    /* PHASE 3: GREEN SCREEN CONFIRMATION */
+    .green-ready-screen {
+      text-align: center;
+      padding: 18px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .green-badge {
+      background: var(--green-neon);
+      color: #031a0c;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .green-title {
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.3;
+      color: #ffffff;
+      text-shadow: 0 0 18px rgba(0, 230, 118, 0.55);
+    }
+
+    .green-sub {
+      font-size: 13px;
+      color: #b9f6ca;
+      line-height: 1.45;
+    }
+
+    /* ================= MINI-GAME 2: GOOD BOY METER + RANK ================= */
+    .gb-rank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--pink-hot);
+      margin-bottom: 6px;
+    }
+
+    .gb-meter-bar {
+      width: 100%;
+      height: 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 23, 116, 0.38);
+      overflow: hidden;
+      margin-bottom: 12px;
+      padding: 2px;
+    }
+
+    .gb-meter-fill {
+      height: 100%;
+      width: 20%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--pink-deep), var(--pink), var(--pink-hot));
+      box-shadow: 0 0 14px rgba(255, 23, 116, 0.65);
+      transition: width 0.45s var(--ease-bounce);
+    }
+
+    .gb-prompt-box {
+      border: 1px solid rgba(255, 23, 116, 0.28);
+      border-radius: 20px;
+      background: rgba(11, 8, 15, 0.94);
+      padding: 15px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .gb-command {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--bone);
+    }
+
+    .gb-reply {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pink-hot);
+      min-height: 18px;
+    }
+
+    .gb-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .action-pill-btn {
+      border-radius: 18px;
+      border: 1px solid rgba(255, 23, 116, 0.55);
+      background: linear-gradient(155deg, rgba(255, 23, 116, 0.18), rgba(255, 23, 116, 0.08));
+      color: var(--bone);
+      padding: 12px 10px;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: transform 0.2s var(--ease-bounce), background 0.2s ease;
+    }
+
+    .action-pill-btn:active {
+      transform: scale(0.92);
+      background: rgba(255, 23, 116, 0.32);
+    }
+
+    /* ================= MINI-GAME 3: ARCADE VS (EU VS GOLDEN RETRIEVER 3D) ================= */
+    .vs-arena {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+
+    .vs-fighter {
+      border-radius: 24px;
+      background:
+        linear-gradient(160deg, rgba(20, 13, 26, 0.96), rgba(9, 7, 13, 0.99)) padding-box,
+        linear-gradient(145deg, rgba(255, 23, 116, 0.38), rgba(255, 255, 255, 0.06)) border-box;
+      border: 1px solid transparent;
+      padding: 14px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      min-height: 186px;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .vs-badge {
+      font-size: 12px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 0.12em;
+      background: linear-gradient(180deg, #ff3d8b, #b8004c);
+      border: 1px solid #ff85b8;
+      border-radius: 999px;
+      padding: 7px 11px;
+      box-shadow: 0 0 18px rgba(255, 23, 116, 0.5);
+    }
+
+    .dog-3d-viewport {
+      width: 96px;
+      height: 92px;
+      -webkit-perspective: 520px;
+      perspective: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: none;
+      position: relative;
+    }
+
+    .dog-bark-bubble {
+      position: absolute;
+      top: -8px;
+      right: -4px;
+      background: var(--pink);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: scale(0.7);
+      transition: all 0.25s var(--ease-bounce);
+      pointer-events: none;
+    }
+
+    .dog-bark-bubble.pop {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    #dog-3d {
+      position: relative;
+      width: 86px;
+      height: 86px;
+      -webkit-transform-style: preserve-3d;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.7s var(--ease-spring);
+    }
+
+    .dog-slice {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .vs-me-avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 24px;
+      border: 1.5px solid var(--pink);
+      background: radial-gradient(circle at 50% 35%, rgba(255, 23, 116, 0.34), #0d0911 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 22px rgba(255, 23, 116, 0.28);
+    }
+
+    .vs-name {
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bone);
+    }
+
+    .vs-traits {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .vs-stat-mini {
+      width: 84%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .vs-stat-mini span {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--pink), var(--pink-hot));
+    }
+
+    .diff-form {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .diff-input {
+      flex: 1;
+      background: rgba(9, 7, 13, 0.96);
+      border: 1.5px solid rgba(255, 23, 116, 0.42);
+      border-radius: 18px;
+      padding: 13px 14px;
+      color: var(--bone);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .diff-input::placeholder {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .diff-input:focus {
+      border-color: var(--pink-hot);
+      box-shadow: 0 0 20px rgba(255, 23, 116, 0.3);
+    }
+
+    .diff-submit {
+      background: linear-gradient(180deg, #ff3d8b, #d90057);
+      color: #fff;
+      border: 1px solid #ff85b8;
+      border-radius: 18px;
+      padding: 0 16px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(255, 23, 116, 0.35);
+      transition: transform 0.2s var(--ease-spring);
+    }
+
+    .diff-submit:active {
+      transform: scale(0.92);
+    }
+
+    .diff-reveal-box {
+      margin-top: 12px;
+      padding: 16px 14px;
+      border-radius: 22px;
+      border: 1.5px solid var(--pink-hot);
+      background: linear-gradient(145deg, rgba(255, 23, 116, 0.2), rgba(20, 10, 22, 0.95));
+      text-align: center;
+      opacity: 0;
+      transform: translate3d(0, 12px, 0) scale(0.94);
+      box-shadow: 0 0 26px rgba(255, 23, 116, 0.25);
+      transition: opacity 0.45s var(--ease-bounce), transform 0.45s var(--ease-bounce);
+    }
+
+    .diff-reveal-box.shown {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .diff-punchline {
+      font-size: 17.5px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-shadow: 0 0 16px rgba(255, 23, 116, 0.6);
+    }
+
+    .diff-punch-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--bone);
+      opacity: 0.9;
+      line-height: 1.42;
+    }
+
+    /* ================= FINAL SEISMIC VAULT + PROPOSAL ================= */
+    .proposal-box {
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(255, 23, 116, 0.22), transparent 65%),
+        linear-gradient(160deg, rgba(28, 13, 28, 0.97) 0%, rgba(8, 6, 12, 0.99) 100%) padding-box,
+        linear-gradient(135deg, #ff85b8, #ff1774, #6b052e) border-box;
+      border: 2px solid transparent;
+      box-shadow: 0 0 46px rgba(255, 23, 116, 0.28);
+    }
+
+    .shake-vault {
+      padding: 18px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .vault-ring {
+      width: 84px;
+      height: 84px;
+      border-radius: 28px;
+      border: 1.5px solid var(--pink-hot);
+      background: radial-gradient(circle, rgba(255, 23, 116, 0.3), rgba(12, 9, 16, 0.96));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      box-shadow: 0 0 30px rgba(255, 23, 116, 0.42);
+      animation: wiggle-lr 1.05s infinite ease-in-out;
+    }
+
+    .vault-title {
+      font-size: 16.5px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .vault-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.48;
+      max-width: 300px;
+    }
+
+    .proposal-unlocked-area {
+      animation: pop-in 0.7s var(--ease-bounce) forwards;
+    }
+
+    @keyframes pop-in {
+      from { opacity: 0; transform: scale(0.86) translateY(16px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .proposal-question {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 8px 0 6px;
+      background: linear-gradient(180deg, #ffffff 15%, #ff85b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 16px rgba(255, 23, 116, 0.4));
+    }
+
+    .proposal-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .proposal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-height: 56px;
+      position: relative;
+    }
+
+    .btn-yes {
+      background: linear-gradient(180deg, #ff4791 0%, #e0005a 100%);
+      color: #fff;
+      border: 1.5px solid #ff99c2;
+      border-radius: 999px;
+      padding: 15px 32px;
+      font-size: 14.5px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        0 0 30px rgba(255, 23, 116, 0.65);
+      transition: transform 0.2s var(--ease-bounce);
+    }
+
+    .btn-yes:active {
+      transform: scale(0.92);
+    }
+
+    .btn-no {
+      background: var(--obsidian);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-spring);
+    }
+
+    .accepted-badge {
+      margin-top: 14px;
+      padding: 20px 16px;
+      border-radius: 24px;
+      border: 1.5px solid var(--pink-hot);
+      background: linear-gradient(145deg, rgba(255, 23, 116, 0.22), rgba(20, 9, 20, 0.95));
+      box-shadow: 0 0 32px rgba(255, 23, 116, 0.35);
+    }
+
+    .accepted-title {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: var(--pink-hot);
+      text-transform: uppercase;
+    }
+
+    .accepted-text {
+      margin-top: 8px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--bone);
+    }
+
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      font-size: 24px;
+      animation: float-burst 2.3s ease-out forwards;
+    }
+
+    @keyframes float-burst {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) scale(0.5); }
+      100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) scale(1.45) rotate(28deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================= -->
+  <!-- >>> ADD EYELESS MP3 HERE <<<                                              -->
+  <!-- 1. Pune piesa "Eyeless" în ACELAȘI folder cu acest fișier index.html       -->
+  <!-- 2. Numește fișierul "eyeless.mp3" SAU schimbă numele mai jos              -->
+  <!-- ========================================================================= -->
+  <audio id="bg-music" loop preload="metadata">
+    <source src="eyeless.mp3" type="audio/mpeg" />
+  </audio>
+  <!-- ========================================================================= -->
+  <!-- >>> END OF EYELESS AUDIO SECTION <<<                                      -->
+  <!-- ========================================================================= -->
+
+  <!-- ========================================================================= -->
+  <!-- [DELETE THIS BLOCK 1 WHEN DONE TESTING] - START OF TEST SKIP BUTTON       -->
+  <!-- ========================================================================= -->
+  <button
+    id="test-skip-btn"
+    style="
+      position: fixed;
+      top: calc(env(safe-area-inset-top) + 12px);
+      right: 14px;
+      z-index: 9999;
+      background: #0e0b10;
+      color: #ff1774;
+      border: 1px solid #ff1774;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+    "
+  >
+    SKIP [TEST]
+  </button>
+  <!-- ========================================================================= -->
+  <!-- [DELETE THIS BLOCK 1 WHEN DONE TESTING] - END OF TEST SKIP BUTTON         -->
+  <!-- ========================================================================= -->
+
+  <!-- FLOATING SLIPKNOT MUSIC CONTROL -->
+  <button id="music-pill" class="music-pill hidden" type="button" aria-label="Slipknot Eyeless Audio">
+    <span class="eq-bars"><span></span><span></span><span></span><span></span></span>
+    <span class="music-label" id="music-label">EYELESS // STANDBY</span>
+  </button>
+
+  <!-- ================= STAGE 1: FACE ID ================= -->
+  <section id="auth-stage" class="stage">
+    <div class="nonagram-wrap">
+      <svg class="nonagram-bg" viewBox="0 0 200 200">
+        <polygon points="100,8 158,176 16,68 184,68 42,176" fill="none" stroke="#ff1774" stroke-width="1.6"/>
+        <polygon points="100,192 158,24 16,132 184,132 42,24" fill="none" stroke="#ff66a6" stroke-width="1.1"/>
+        <circle cx="100" cy="100" r="92" fill="none" stroke="#ff1774" stroke-width="1.3"/>
+      </svg>
+    </div>
+
+    <div class="tag-top"><span class="live-dot"></span> [ ACCES BIOMETRIC // MELI ]</div>
+
+    <button id="faceid-trigger" class="faceid-btn" aria-label="Deblochează cu Face ID">
+      <div class="faceid-laser"></div>
+      <svg class="faceid-icon" viewBox="0 0 64 64">
+        <path d="M18 8H12C9.8 8 8 9.8 8 12V18" />
+        <path d="M46 8H52C54.2 8 56 9.8 56 12V18" />
+        <path d="M18 56H12C9.8 56 8 54.2 8 52V46" />
+        <path d="M46 56H52C54.2 56 56 54.2 56 52V46" />
+        <path d="M23 23V27" />
+        <path d="M41 23V27" />
+        <path d="M32 23V34H29" />
+        <path d="M23 41C25.5 44 28.5 45.5 32 45.5C35.5 45.5 38.5 44 41 41" />
+      </svg>
+    </button>
+
+    <div>
+      <h1 class="auth-title">PENTRU MELI</h1>
+      <p id="auth-status" class="auth-sub">Apasă pentru scanare Face ID</p>
+    </div>
+  </section>
+
+  <!-- ================= STAGE 2: SHORT INTRO VIDEO ================= -->
+  <section id="video-stage" class="stage hidden">
+    <!-- ========================================================================= -->
+    <!-- >>> ADD YOUR VIDEO HERE <<<                                               -->
+    <!-- 1. Pune videoclipul în ACELAȘI folder cu acest fișier index.html          -->
+    <!-- 2. Numește-l "intro.mp4" SAU schimbă "intro.mp4" mai jos                  -->
+    <!-- ========================================================================= -->
+    <video id="intro-video" playsinline webkit-playsinline preload="auto">
+      <source src="intro.mp4" type="video/mp4" />
+    </video>
+    <!-- ========================================================================= -->
+    <!-- >>> END OF VIDEO SECTION <<<                                              -->
+    <!-- ========================================================================= -->
+
+    <!-- ========================================================================= -->
+    <!-- [DELETE THIS BLOCK 2 WHEN DONE TESTING] - PLACEHOLDER IF NO VIDEO YET     -->
+    <!-- ========================================================================= -->
+    <div id="video-test-placeholder" class="hidden" style="text-align:center; padding:24px;">
+      <div style="font-size:11px; letter-spacing:0.3em; color:#ff1774; margin-bottom:10px;">[ PREVIEW VIDEO INTRO ]</div>
+      <div style="font-size:18px; font-weight:800; letter-spacing:0.15em; color:#f8eff3;">NU EXISTĂ intro.mp4 ÎNCĂ</div>
+      <div style="font-size:12px; color:#9e8f97; margin-top:8px;">Trecem la pagina pentru Meli...</div>
+    </div>
+    <!-- ========================================================================= -->
+    <!-- [DELETE THIS BLOCK 2 WHEN DONE TESTING] - END OF VIDEO PLACEHOLDER        -->
+    <!-- ========================================================================= -->
+  </section>
+
+  <!-- ================= STAGE 3: SMOOTH SCROLL EXPERIENCE ================= -->
+  <main id="main-stage" class="stage hidden">
+    <div class="container">
+
+      <!-- TOP TELEMETRY STRIP -->
+      <div class="hud-top-bar reveal-on-scroll">
+        <span>SYS // 09-MELI</span>
+        <span class="hud-barcode"></span>
+        <span>LOCKED ON 🩷</span>
+      </div>
+
+      <!-- SHAKE PHONE LEFT-RIGHT 2X TO START EYELESS -->
+      <div class="shake-music-deck reveal-on-scroll" id="shake-music-deck">
+        <div class="shake-phone-badge" id="shake-music-icon">📱↔️</div>
+        <div class="shake-deck-title" id="shake-deck-title">
+          Fă telefonul stânga-dreapta de 2 ori
+        </div>
+        <div class="shake-deck-sub" id="shake-deck-sub">
+          Ca să pornești piesa Slipknot – Eyeless (0 / 2)
+        </div>
+        <div class="shake-pips">
+          <div class="shake-pip" id="pip-1"></div>
+          <div class="shake-pip" id="pip-2"></div>
+        </div>
+      </div>
+
+      <!-- HEADER + SCULPTED 3D HEART -->
+      <header class="header-block reveal-on-scroll">
+        <div class="serial">[ 09 // DOAR PENTRU TINE ]</div>
+        <h2 class="hero-name">MELI</h2>
+        <div class="hero-sub">👑 MOMMY &bull; GOOD BOY EDITION</div>
+      </header>
+
+      <div class="heart-viewport reveal-on-scroll" id="heart-touch-area">
+        <div class="heart-glow"></div>
+        <div class="heart-orbit-ring" id="heart-orbit-ring"></div>
+        <div class="heart-orbit-ring-2" id="heart-orbit-ring-2"></div>
+        <div id="heart-3d"></div>
+      </div>
+
+      <div class="hero-stats-strip reveal-on-scroll">
+        <div class="stat-pill-box">
+          <div class="stat-val">100%</div>
+          <div class="stat-lbl">LOIALITATE</div>
+        </div>
+        <div class="stat-pill-box">
+          <div class="stat-val">09 // ∞</div>
+          <div class="stat-lbl">IUBIRE</div>
+        </div>
+        <div class="stat-pill-box">
+          <div class="stat-val">GOOD BOY</div>
+          <div class="stat-lbl">STATUS</div>
+        </div>
+      </div>
+
+      <!-- CONFESSION CARD -->
+      <section class="sk-card reveal-on-scroll">
+        <div class="section-tag">
+          <span class="sec-title-group"><span class="sec-led"></span> [ SEC-01 // DIN SUFLET ]</span>
+          <span class="tag-pill">🖤 &rarr; 🩷</span>
+        </div>
+        <p class="love-letter">
+          <strong>Meli</strong>, vreau să știi din prima secundă că <strong>te iubesc enorm</strong>.
+          De când ai apărut în viața mea, mi-ai schimbat viețuca în cel mai frumos mod posibil.
+          Îmi place tot la tine — felul în care gândești, energia ta, și faptul că atunci când îmi spui
+          <strong>„good boy”</strong>, <strong>mommy</strong> a mea îmi face toată ziua mai bună.
+          Nu vreau doar să vorbim — vreau să fim oficial împreună.
+        </p>
+      </section>
+
+      <!-- 9 REASONS (HOLOGRAPHIC SCRATCH + APROBAT) -->
+      <section class="sk-card reveal-on-scroll">
+        <div class="section-tag">
+          <span class="sec-title-group"><span class="sec-led"></span> [ SEC-02 // 09 MOTIVE ]</span>
+          <span class="tag-pill" id="approved-counter">0 / 9</span>
+        </div>
+        <p class="reasons-hint">
+          Răzuiește folia metalică de pe fiecare card ca să descoperi motivul, apoi apasă <strong>APROBĂ</strong>!
+        </p>
+        <div class="reasons-list" id="reasons-list"></div>
+        <div class="all-approved-banner hidden" id="all-approved-banner">
+          👑 TOATE CELE 9 MOTIVE AU FOST APROBATE DE MOMMY!
+        </div>
+      </section>
+
+      <!-- 10 THINGS I LOVE ABOUT HER -->
+      <section class="sk-card reveal-on-scroll">
+        <div class="section-tag">
+          <span class="sec-title-group"><span class="sec-led"></span> [ SEC-03 // 10 LUCRURI CE IUBESC ]</span>
+          <span class="tag-pill" id="ten-counter">10 / 10 🩷</span>
+        </div>
+        <div class="ten-grid" id="ten-grid"></div>
+      </section>
+
+      <!-- MINI-GAME 1: ȘPRIȚUL LU' MAMI -->
+      <section class="sk-card reveal-on-scroll" id="grill-card">
+        <div class="section-tag">
+          <span class="sec-title-group"><span class="sec-led"></span> <span id="grill-card-title">[ GAME-01 // ȘPRIȚUL LU' MAMI ]</span></span>
+          <div class="grill-header-controls">
+            <button type="button" class="mini-btn" id="grill-sound-btn">SUNET: ON</button>
+            <button type="button" class="mini-btn" id="grill-reset-btn">RESET</button>
+          </div>
+        </div>
+
+        <!-- PHASE 1: 3D GRILL + FARFURIE -->
+        <div id="phase-grill" class="grill-phase">
+          <p class="grill-sub">
+            Pune <strong>micii cruzi</strong> pe grătarul 3D, întoarce-i pe ambele părți, apoi pune-i pe
+            <strong>farfurie</strong> ca să trecem la șpriț!
+          </p>
+
+          <div class="trays-row">
+            <div class="tray-box">
+              <div class="tray-label">Platou Cruzi (<span id="raw-count">4</span>)</div>
+              <div class="tray-items" id="raw-tray"></div>
+            </div>
+            <div class="tray-box">
+              <div class="tray-label">Farfurie Mici (<span id="cooked-count">0</span>/4)</div>
+              <div class="tray-items" id="cooked-tray">
+                <div class="mustard-blob"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grill-stage-3d" id="grill-stage-3d">
+            <div class="grill-rig" id="grill-rig">
+              <div class="grill-box">
+                <div class="grill-coals"></div>
+                <div class="grill-wall-front"></div>
+                <div class="grill-wall-right"></div>
+                <div class="grill-leg leg-fl"></div>
+                <div class="grill-leg leg-fr"></div>
+                <div class="grill-leg leg-bl"></div>
+                <div class="grill-leg leg-br"></div>
+                <div class="grill-grates"></div>
+                <div class="grill-slots" id="grill-slots">
+                  <div class="grill-slot" data-slot="0"></div>
+                  <div class="grill-slot" data-slot="1"></div>
+                  <div class="grill-slot" data-slot="2"></div>
+                  <div class="grill-slot" data-slot="3"></div>
+                </div>
+              </div>
+            </div>
+            <div class="smoke-layer" id="smoke-layer"></div>
+          </div>
+
+          <div class="grill-status-banner" id="grill-banner">
+            Grătarul e încins! Pune primul mic pe jar, mommy.
+          </div>
+        </div>
+
+        <!-- PHASE 2: PAHAR ȘPRIȚ (VIN + COLA) -->
+        <div id="phase-spritz" class="grill-phase hidden">
+          <p class="grill-sub" style="text-align:center;">
+            Micii sunt pe farfurie! Acum prepară <strong>Șprițul lu' Mami</strong>: toarnă <strong>Vin</strong> și <strong>Cola</strong> în pahar!
+          </p>
+
+          <div class="spritz-stage">
+            <div class="glass-wrap" id="spritz-glass">
+              <div class="liquid-layer liquid-wine" id="liquid-wine"></div>
+              <div class="liquid-layer liquid-cola" id="liquid-cola"></div>
+              <div class="ice-cube" style="bottom: 14px; left: 22px; transform: rotate(14deg);"></div>
+              <div class="ice-cube" style="bottom: 24px; right: 20px; transform: rotate(-18deg);"></div>
+            </div>
+
+            <div class="spritz-controls">
+              <button type="button" class="pour-btn pour-wine" id="btn-pour-wine">
+                🍷 TOARNĂ VIN (<span id="wine-pct">0</span>%)
+              </button>
+              <button type="button" class="pour-btn pour-cola" id="btn-pour-cola">
+                🥤 TOARNĂ COLA (<span id="cola-pct">0</span>%)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHASE 3: GREEN SCREEN CONFIRMATION -->
+        <div id="phase-green" class="grill-phase hidden">
+          <div class="green-ready-screen">
+            <div class="green-badge">100% PREGĂTITĂ ✓</div>
+            <div class="green-title">EȘTI PREGĂTITĂ PENTRU GRĂTAR CU MINE! 🥩🍷🥤🔥</div>
+            <p class="green-sub">
+              Micii sunt făcuți, șprițul cu vin și cola e rece — rămâne doar să ieșim împreună, mommy!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MINI-GAME 2: GOOD BOY METER -->
+      <section class="sk-card reveal-on-scroll">
+        <div class="section-tag">
+          <span class="sec-title-group"><span class="sec-led"></span> [ GAME-02 // DRESAJ GOOD BOY ]</span>
+          <span class="tag-pill" id="gb-pct">20%</span>
+        </div>
+        <p class="grill-sub">
+          Apasă pe butoane ca <strong>Mommy</strong> să-și antreneze <strong>Good Boy-ul</strong> și să-i crească rangul de ascultare!
+        </p>
+
+        <div class="gb-rank-row">
+          <span>RANG ACTUAL:</span>
+          <span id="gb-rank-label">JUNIOR PUPPY 🐾</span>
+        </div>
+
+        <div class="gb-meter-bar">
+          <div class="gb-meter-fill" id="gb-meter-fill"></div>
+        </div>
+
+        <div class="gb-prompt-box">
+          <div class="gb-command" id="gb-command">Comandă: „Fii cuminte și iubește-o pe Meli!”</div>
+          <div class="gb-reply" id="gb-reply">Aștept comanda ta, mommy...</div>
+        </div>
+
+        <div class="gb-actions">
+          <button type="button" class="action-pill-btn" data-gb="pat">🩷 MÂNGÂIE PE CAP</button>
+          <button type="button" class="action-pill-btn" data-gb="praise">👑 SPUNE-I „GOOD BOY”</button>
+          <button type="button" class="action-pill-btn" data-gb="kiss">💋 DĂ-I UN PUPIC</button>
+          <button type="button" class="action-pill-btn" data-gb="snack">🥩 PROMITE-I GRĂTAR</button>
+        </div>
+      </section>
+
+      <!-- MINI-GAME 3: GĂSEȘTE DIFERENȚA (EU VS GOLDEN RETRIEVER 3D) -->
+      <section class="sk-card reveal-on-scroll">
+        <div class="section-tag">
+          <span class="sec-title-group"><span class="sec-led"></span> [ GAME-03 // GĂSEȘTE DIFERENȚA ]</span>
+          <span class="tag-pill">09 VS</span>
+        </div>
+        <p class="grill-sub">
+          Analizează cu atenție: care e diferența dintre <strong>mine</strong> și un <strong>Golden Retriever 3D</strong>? Scrie mai jos și apasă <strong>Enter</strong>!
+        </p>
+
+        <div class="vs-arena">
+          <div class="vs-fighter">
+            <div class="vs-me-avatar">
+              <div style="font-size: 28px; line-height: 1;">🖤</div>
+              <div style="font-size: 9.5px; font-weight: 900; letter-spacing: 0.14em; color: #ff66a6; margin-top: 6px;">GOOD BOY</div>
+            </div>
+            <div style="width:100%;">
+              <div class="vs-name">EU</div>
+              <div class="vs-traits">Loial 100% &bull; Te iubește</div>
+              <div class="vs-stat-mini" style="margin: 5px auto 0;"><span></span></div>
+            </div>
+          </div>
+
+          <div class="vs-badge">VS</div>
+
+          <div class="vs-fighter">
+            <div class="dog-3d-viewport" id="dog-touch-area" title="Apasă pe cățel">
+              <span class="dog-bark-bubble" id="dog-bark-bubble">HAM! 🩷</span>
+              <div id="dog-3d"></div>
+            </div>
+            <div style="width:100%;">
+              <div class="vs-name">GOLDEN 3D</div>
+              <div class="vs-traits">Loial 100% &bull; Dă din coadă</div>
+              <div class="vs-stat-mini" style="margin: 5px auto 0;"><span></span></div>
+            </div>
+          </div>
+        </div>
+
+        <form class="diff-form" id="dog-diff-form">
+          <input
+            type="text"
+            id="dog-diff-input"
+            class="diff-input"
+            placeholder="Scrie diferența și apasă Enter..."
+            autocomplete="off"
+          />
+          <button type="submit" class="diff-submit">ENTER ↵</button>
+        </form>
+
+        <div class="diff-reveal-box hidden" id="diff-reveal-box">
+          <div class="diff-punchline">„Niciuna, da nu-s câine în plm” 😂🐕</div>
+          <div class="diff-punch-sub">
+            Aceeași energie când te văd și aceeași loialitate, doar că eu îți fac și mici pe grătar, mommy.
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL PROPOSAL (LOCKED UNTIL PHONE SHAKE) -->
+      <section class="sk-card proposal-box reveal-on-scroll" id="proposal-card">
+        <div class="section-tag">
+          <span class="sec-title-group"><span class="sec-led"></span> [ SEC-FINAL // SEIFUL SUPREM ]</span>
+          <span class="tag-pill">09 // MELI</span>
+        </div>
+
+        <!-- SHAKE VAULT LOCK -->
+        <div class="shake-vault" id="proposal-vault">
+          <div class="vault-ring">📱⚡</div>
+          <div class="vault-title">Agită telefonul pentru ultima chestie</div>
+          <p class="vault-sub">
+            Scutură telefonul ca să deblochezi cel mai important mesaj de pe site, mommy!
+          </p>
+        </div>
+
+        <!-- UNLOCKED PROPOSAL CONTENT -->
+        <div class="proposal-unlocked-area hidden" id="proposal-unlocked-area">
+          <h3 class="proposal-question">Vrei să fii iubita mea?</h3>
+          <p class="proposal-note">Promit să fiu cel mai bun iubit (și cel mai ascultător good boy) pentru tine.</p>
+
+          <div class="proposal-actions" id="proposal-actions">
+            <button type="button" class="btn-yes" id="btn-yes">DA, VREAU 🩷</button>
+            <button type="button" class="btn-no" id="btn-no">NU</button>
+          </div>
+
+          <div class="accepted-badge hidden" id="accepted-badge">
+            <div class="accepted-title">OFICIAL ÎMPREUNĂ 🖤🩷</div>
+            <p class="accepted-text">
+              Te iubesc cel mai mult, Meli! Mulțumesc că m-ai ales, mommy — de azi suntem noi doi contra lumii.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const authStage = document.getElementById("auth-stage");
+      const faceidBtn = document.getElementById("faceid-trigger");
+      const authStatus = document.getElementById("auth-status");
+      const videoStage = document.getElementById("video-stage");
+      const introVideo = document.getElementById("intro-video");
+      const mainStage = document.getElementById("main-stage");
+      const heart3d = document.getElementById("heart-3d");
+      const heartOrbitRing = document.getElementById("heart-orbit-ring");
+      const heartOrbitRing2 = document.getElementById("heart-orbit-ring-2");
+      const dog3d = document.getElementById("dog-3d");
+      const bgMusic = document.getElementById("bg-music");
+      const musicPill = document.getElementById("music-pill");
+      const musicLabel = document.getElementById("music-label");
+
+      const shakeMusicDeck = document.getElementById("shake-music-deck");
+      const shakeDeckTitle = document.getElementById("shake-deck-title");
+      const shakeDeckSub = document.getElementById("shake-deck-sub");
+      const shakeMusicIcon = document.getElementById("shake-music-icon");
+      const pip1 = document.getElementById("pip-1");
+      const pip2 = document.getElementById("pip-2");
+
+      const proposalCard = document.getElementById("proposal-card");
+      const proposalVault = document.getElementById("proposal-vault");
+      const proposalUnlockedArea = document.getElementById("proposal-unlocked-area");
+
+      const isIOS =
+        /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+      let isAuthenticating = false;
+      let sensorActive = false;
+      let motionActive = false;
+      let videoSequenceStarted = false;
+
+      let musicShakeCount = 0;
+      let musicUnlockedByShake = false;
+      let proposalUnlocked = false;
+      let proposalVisibleInViewport = false;
+
+      function triggerSeismicFeedback(el) {
+        if (navigator.vibrate) navigator.vibrate([45, 30, 60]);
+        if (!el) return;
+        el.classList.remove("shake-impact");
+        void el.offsetWidth;
+        el.classList.add("shake-impact");
+      }
+
+      /* ================= BACKGROUND MUSIC (EYELESS - SLIPKNOT) ================= */
+      function startEyelessMusic() {
+        musicPill.classList.remove("hidden");
+        bgMusic.muted = false;
+        bgMusic.volume = 0.55;
+        const p = bgMusic.play();
+        if (p !== undefined) {
+          p.then(() => {
+            musicPill.classList.add("playing");
+            musicLabel.textContent = "EYELESS // PLAYING";
+          }).catch(() => {
+            musicPill.classList.remove("playing");
+            musicLabel.textContent = "TAP PT. EYELESS";
+          });
+        }
+      }
+
+      musicPill.addEventListener("click", () => {
+        if (bgMusic.paused) {
+          bgMusic.muted = false;
+          bgMusic.play().then(() => {
+            musicPill.classList.add("playing");
+            musicLabel.textContent = "EYELESS // PLAYING";
+          }).catch(() => {});
+        } else {
+          bgMusic.pause();
+          musicPill.classList.remove("playing");
+          musicLabel.textContent = "EYELESS // PAUSED";
+        }
+      });
+
+      /* ================= SHAKE & LEFT-RIGHT SWING DETECTION ENGINE ================= */
+      function unlockProposalNow() {
+        if (proposalUnlocked) return;
+        proposalUnlocked = true;
+        triggerSeismicFeedback(proposalCard);
+        proposalVault.classList.add("hidden");
+        proposalUnlockedArea.classList.remove("hidden");
+      }
+
+      function registerShakeSwing() {
+        if (mainStage.classList.contains("hidden")) return;
+
+        // Step A: Shake / swing phone left-right 2 times at the top to launch Eyeless
+        if (!musicUnlockedByShake) {
+          musicShakeCount = Math.min(2, musicShakeCount + 1);
+          triggerSeismicFeedback(shakeMusicDeck);
+
+          if (musicShakeCount >= 1) pip1.classList.add("active");
+          if (musicShakeCount >= 2) pip2.classList.add("active");
+
+          shakeDeckSub.textContent = `Ca să pornești piesa Slipknot – Eyeless (${musicShakeCount} / 2)`;
+
+          if (musicShakeCount >= 2) {
+            musicUnlockedByShake = true;
+            shakeMusicDeck.classList.add("unlocked");
+            shakeMusicIcon.style.animation = "none";
+            shakeMusicIcon.textContent = "🤘🔥";
+            shakeDeckTitle.textContent = "SLIPKNOT – EYELESS PORNIT!";
+            shakeDeckSub.textContent = "Dă scroll în jos, mommy — urmează surprizele.";
+            startEyelessMusic();
+          }
+          return;
+        }
+
+        // Step B: Shake at the bottom to unlock Final Proposal Vault
+        const scrollProgress =
+          (mainStage.scrollTop + mainStage.clientHeight) / Math.max(1, mainStage.scrollHeight);
+        if (!proposalUnlocked && (proposalVisibleInViewport || scrollProgress > 0.62)) {
+          unlockProposalNow();
+        }
+      }
+
+      // Tap fallbacks for desktop/PC testing
+      shakeMusicDeck.addEventListener("click", () => {
+        if (!musicUnlockedByShake) registerShakeSwing();
+      });
+
+      proposalVault.addEventListener("click", () => {
+        unlockProposalNow();
+      });
+
+      let lastAccelX = null;
+      let lastSwingTime = 0;
+
+      function enableMotionSensors() {
+        if (motionActive) return;
+        motionActive = true;
+
+        window.addEventListener(
+          "devicemotion",
+          (e) => {
+            const acc = e.acceleration || e.accelerationIncludingGravity;
+            if (!acc || acc.x === null) return;
+
+            const threshold = e.acceleration ? 9.5 : 15.5;
+            if (lastAccelX !== null) {
+              const deltaX = Math.abs(acc.x - lastAccelX);
+              const now = Date.now();
+              if (deltaX > threshold && now - lastSwingTime > 280) {
+                lastSwingTime = now;
+                registerShakeSwing();
+              }
+            }
+            lastAccelX = acc.x;
+          },
+          { passive: true }
+        );
+      }
+
+      /* ================= 1. BUILD 14-LAYER SCULPTED 3D HEART ================= */
+      const HEART_D =
+        "M50 88 C50 88 10 62 10 33 C10 18 22 8 35 8 C43 8 48 13 50 18 C52 13 57 8 65 8 C78 8 90 18 90 33 C90 62 50 88 50 88 Z";
+      const layers = 14;
+      const depth = 24;
+      const frag = document.createDocumentFragment();
+
+      for (let i = 0; i < layers; i++) {
+        const progress = i / (layers - 1);
+        const z = (progress - 0.5) * depth;
+        const scale = 1 - Math.pow((progress - 0.5) * 1.15, 2) * 0.22;
+
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 100 100");
+        svg.classList.add("heart-slice");
+        const tf = `translate3d(0, 0, ${z.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+        svg.style.webkitTransform = tf;
+        svg.style.transform = tf;
+
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", HEART_D);
+
+        if (i === layers - 1) {
+          path.setAttribute("fill", "#ff1774");
+          path.setAttribute("stroke", "#ff99c5");
+          path.setAttribute("stroke-width", "1.8");
+          svg.appendChild(path);
+
+          // Glossy specular highlight on front face
+          const gloss = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          gloss.setAttribute("d", "M23 26 C24 18 32 14 39 16 C33 18 27 22 25 30 Z");
+          gloss.setAttribute("fill", "rgba(255, 255, 255, 0.45)");
+          svg.appendChild(gloss);
+        } else if (i === 0) {
+          path.setAttribute("fill", "#4d0320");
+          svg.appendChild(path);
+        } else {
+          const shade = Math.round(90 + progress * 118);
+          path.setAttribute("fill", `rgb(${shade}, 8, ${Math.round(shade * 0.42)})`);
+          svg.appendChild(path);
+        }
+
+        frag.appendChild(svg);
+      }
+      heart3d.appendChild(frag);
+
+      /* ================= 1B. BUILD VOLUMETRIC 3D GOLDEN RETRIEVER ================= */
+      (function buildGoldenRetriever3D() {
+        const dogLayers = 10;
+        const dogDepth = 16;
+        const dogFrag = document.createDocumentFragment();
+
+        for (let i = 0; i < dogLayers; i++) {
+          const p = i / (dogLayers - 1);
+          const z = (p - 0.5) * dogDepth;
+          const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          svg.setAttribute("viewBox", "0 0 100 100");
+          svg.classList.add("dog-slice");
+          const tf = `translate3d(0, 0, ${z.toFixed(1)}px)`;
+          svg.style.webkitTransform = tf;
+          svg.style.transform = tf;
+
+          const isFront = i === dogLayers - 1;
+          const isBack = i === 0;
+          const furFill = isFront
+            ? "#f5b949"
+            : isBack
+            ? "#7a490c"
+            : `rgb(${Math.round(150 + p * 85)}, ${Math.round(100 + p * 65)}, ${Math.round(22 + p * 35)})`;
+          const earFill = isFront ? "#c98120" : "#6b3e08";
+
+          svg.innerHTML = `
+            <path d="M25 32 C12 34 8 54 15 66 C20 72 27 64 28 48 Z" fill="${earFill}" />
+            <path d="M75 32 C88 34 92 54 85 66 C80 72 73 64 72 48 Z" fill="${earFill}" />
+            <path d="M26 36 C26 18 74 18 74 36 C76 52 74 74 50 78 C26 74 24 52 26 36 Z" fill="${furFill}" />
+            ${
+              isFront
+                ? `
+              <ellipse cx="50" cy="60" rx="16" ry="13" fill="#fce09b" />
+              <path d="M45 69 C45 79 55 79 55 69 Z" fill="#ff4d94" />
+              <circle cx="38" cy="43" r="3.4" fill="#1a110b" />
+              <circle cx="62" cy="43" r="3.4" fill="#1a110b" />
+              <circle cx="39" cy="42" r="1.1" fill="#ffffff" />
+              <circle cx="63" cy="42" r="1.1" fill="#ffffff" />
+              <ellipse cx="50" cy="55" rx="5.2" ry="3.8" fill="#1a110b" />
+              <path d="M41 63 Q50 70 59 63" fill="none" stroke="#1a110b" stroke-width="2" stroke-linecap="round" />
+            `
+                : ""
+            }
+          `;
+          dogFrag.appendChild(svg);
+        }
+        dog3d.appendChild(dogFrag);
+      })();
+
+      /* ================= 2. FACE ID & SENSOR PERMISSIONS ================= */
+      function requestAlliOSSensors() {
+        if (
+          typeof DeviceOrientationEvent !== "undefined" &&
+          typeof DeviceOrientationEvent.requestPermission === "function"
+        ) {
+          DeviceOrientationEvent.requestPermission()
+            .then((state) => {
+              if (state === "granted") enableSensors();
+            })
+            .catch(() => {});
+        } else if (isIOS) {
+          enableSensors();
+        }
+
+        if (
+          typeof DeviceMotionEvent !== "undefined" &&
+          typeof DeviceMotionEvent.requestPermission === "function"
+        ) {
+          DeviceMotionEvent.requestPermission()
+            .then((state) => {
+              if (state === "granted") enableMotionSensors();
+            })
+            .catch(() => {});
+        } else {
+          enableMotionSensors();
+        }
+      }
+
+      function primeMediaOnGesture() {
+        if (isIOS) {
+          introVideo.muted = true;
+          const p = introVideo.play();
+          if (p !== undefined) {
+            p.then(() => {
+              if (!videoSequenceStarted) {
+                introVideo.pause();
+                introVideo.currentTime = 0;
+                introVideo.muted = false;
+              }
+            }).catch(() => {});
+          }
+        }
+        bgMusic.muted = true;
+        const ap = bgMusic.play();
+        if (ap !== undefined) {
+          ap.then(() => {
+            if (!musicUnlockedByShake) {
+              bgMusic.pause();
+              bgMusic.currentTime = 0;
+              bgMusic.muted = false;
+            }
+          }).catch(() => {
+            bgMusic.muted = false;
+          });
+        }
+      }
+
+      async function verifyFaceID() {
+        if (!isIOS || !window.PublicKeyCredential || !window.isSecureContext) {
+          return "pc-or-fallback";
+        }
+        try {
+          const challenge = new Uint8Array(32);
+          crypto.getRandomValues(challenge);
+          const userId = new Uint8Array(16);
+          crypto.getRandomValues(userId);
+
+          await navigator.credentials.create({
+            publicKey: {
+              challenge,
+              rp: { name: "PENTRU MELI" },
+              user: { id: userId, name: "Meli", displayName: "Meli" },
+              pubKeyCredParams: [
+                { type: "public-key", alg: -7 },
+                { type: "public-key", alg: -257 }
+              ],
+              authenticatorSelection: {
+                authenticatorAttachment: "platform",
+                userVerification: "required"
+              },
+              timeout: 60000
+            }
+          });
+          return "verified";
+        } catch (err) {
+          if (err && err.name === "NotAllowedError") {
+            return "cancelled";
+          }
+          return "pc-or-fallback";
+        }
+      }
+
+      faceidBtn.addEventListener("click", async () => {
+        if (isAuthenticating) return;
+        isAuthenticating = true;
+
+        requestAlliOSSensors();
+        primeMediaOnGesture();
+
+        faceidBtn.classList.add("scanning");
+        authStatus.textContent = "Se scanează Face ID...";
+
+        const result = await verifyFaceID();
+
+        if (result === "cancelled") {
+          faceidBtn.classList.remove("scanning");
+          authStatus.textContent = "Face ID anulat — apasă din nou";
+          isAuthenticating = false;
+          return;
+        }
+
+        if (result === "pc-or-fallback") {
+          await new Promise((r) => setTimeout(r, 800));
+        }
+
+        authStatus.textContent = "Identitate confirmată, Mommy";
+        startVideoSequence();
+      });
+
+      /* ================= 3. ENTER MAIN STAGE & SMOOTH SCROLL REVEAL ================= */
+      function enterMainStage() {
+        mainStage.classList.remove("hidden");
+        musicPill.classList.remove("hidden");
+        requestAnimationFrame(() => {
+          mainStage.classList.add("visible");
+          startHeartLoop();
+          initScrollReveal();
+          initAllScratchCanvases();
+        });
+      }
+
+      function startVideoSequence() {
+        videoSequenceStarted = true;
+        authStage.classList.add("fade-out");
+        videoStage.classList.remove("hidden");
+
+        requestAnimationFrame(() => {
+          videoStage.classList.add("visible");
+        });
+
+        setTimeout(() => {
+          authStage.classList.add("hidden");
+        }, 850);
+
+        let finished = false;
+        function finishVideo() {
+          if (finished) return;
+          finished = true;
+
+          videoStage.classList.remove("visible");
+          enterMainStage();
+
+          setTimeout(() => {
+            introVideo.pause();
+            introVideo.removeAttribute("src");
+            introVideo.load();
+            videoStage.classList.add("hidden");
+          }, 900);
+        }
+
+        function handleNoVideo() {
+          const placeholder = document.getElementById("video-test-placeholder");
+          if (placeholder) {
+            introVideo.classList.add("hidden");
+            placeholder.classList.remove("hidden");
+            setTimeout(finishVideo, 1300);
+          } else {
+            finishVideo();
+          }
+        }
+
+        introVideo.addEventListener("ended", finishVideo, { once: true });
+        introVideo.addEventListener("error", handleNoVideo, { once: true });
+
+        const sourceEl = introVideo.querySelector("source");
+        if (sourceEl) {
+          sourceEl.addEventListener("error", handleNoVideo, { once: true });
+        }
+
+        const playPromise = introVideo.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            introVideo.muted = true;
+            introVideo.play().catch(handleNoVideo);
+          });
+        }
+      }
+
+      /* ========================================================================= */
+      /* [DELETE THIS BLOCK 3 WHEN DONE TESTING] - START OF TEST SKIP LOGIC        */
+      /* ========================================================================= */
+      const testSkipBtn = document.getElementById("test-skip-btn");
+      if (testSkipBtn) {
+        testSkipBtn.addEventListener("click", () => {
+          requestAlliOSSensors();
+          primeMediaOnGesture();
+          authStage.classList.add("hidden");
+          videoStage.classList.add("hidden");
+          introVideo.pause();
+          enterMainStage();
+          testSkipBtn.style.display = "none";
+        });
+      }
+      /* ========================================================================= */
+      /* [DELETE THIS BLOCK 3 WHEN DONE TESTING] - END OF TEST SKIP LOGIC          */
+      /* ========================================================================= */
+
+      /* ================= 4. SMOOTH SCROLL OBSERVER ================= */
+      function initScrollReveal() {
+        const items = document.querySelectorAll(".reveal-on-scroll");
+        if (!("IntersectionObserver" in window)) {
+          items.forEach((el) => el.classList.add("in-view"));
+          return;
+        }
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.target === proposalCard) {
+                proposalVisibleInViewport = entry.isIntersecting;
+              }
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in-view");
+                if (entry.target !== proposalCard) {
+                  observer.unobserve(entry.target);
+                }
+              }
+            });
+          },
+          {
+            root: mainStage,
+            threshold: 0.1,
+            rootMargin: "0px 0px -20px 0px"
+          }
+        );
+        items.forEach((el) => observer.observe(el));
+      }
+
+      /* ================= 5. 3D HEART & 3D GOLDEN RETRIEVER LOOP ================= */
+      let targetX = 0;
+      let targetY = 0;
+      let currentX = 0;
+      let currentY = 0;
+      let dogSpinBonus = 0;
+      let baseBeta = null;
+      let baseGamma = null;
+      let lastTiltSide = 0;
+      let rafId = null;
+      let winW = window.innerWidth;
+      let winH = window.innerHeight;
+
+      window.addEventListener(
+        "resize",
+        () => {
+          winW = window.innerWidth;
+          winH = window.innerHeight;
+        },
+        { passive: true }
+      );
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function enableSensors() {
+        if (sensorActive) return;
+        sensorActive = true;
+        window.addEventListener(
+          "deviceorientation",
+          (e) => {
+            if (e.beta === null || e.gamma === null) return;
+            if (baseBeta === null) {
+              baseBeta = e.beta;
+              baseGamma = e.gamma;
+            }
+            const dBeta = clamp(e.beta - baseBeta, -40, 40);
+            const dGamma = clamp(e.gamma - baseGamma, -40, 40);
+            targetX = -dBeta * 0.85;
+            targetY = dGamma * 1.1;
+
+            // Also detect decisive left-right phone swings via gamma
+            const now = Date.now();
+            if (dGamma < -24 && lastTiltSide !== -1 && now - lastSwingTime > 280) {
+              lastTiltSide = -1;
+              lastSwingTime = now;
+              registerShakeSwing();
+            } else if (dGamma > 24 && lastTiltSide !== 1 && now - lastSwingTime > 280) {
+              lastTiltSide = 1;
+              lastSwingTime = now;
+              registerShakeSwing();
+            }
+          },
+          { passive: true }
+        );
+      }
+
+      let mouseMoved = false;
+      window.addEventListener(
+        "mousemove",
+        (e) => {
+          if (sensorActive || dragging) return;
+          mouseMoved = true;
+          const nx = (e.clientX / winW - 0.5) * 2;
+          const ny = (e.clientY / winH - 0.5) * 2;
+          targetY = nx * 40;
+          targetX = -ny * 32;
+        },
+        { passive: true }
+      );
+
+      let dragging = false;
+      let lastTouchX = 0;
+      let lastTouchY = 0;
+      const touchArea = document.getElementById("heart-touch-area");
+
+      touchArea.addEventListener(
+        "pointerdown",
+        (e) => {
+          dragging = true;
+          lastTouchX = e.clientX;
+          lastTouchY = e.clientY;
+        },
+        { passive: true }
+      );
+
+      window.addEventListener(
+        "pointermove",
+        (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - lastTouchX;
+          const dy = e.clientY - lastTouchY;
+          lastTouchX = e.clientX;
+          lastTouchY = e.clientY;
+          targetY = clamp(targetY + dx * 0.45, -60, 60);
+          targetX = clamp(targetX - dy * 0.45, -50, 50);
+        },
+        { passive: true }
+      );
+
+      window.addEventListener(
+        "pointerup",
+        () => {
+          dragging = false;
+        },
+        { passive: true }
+      );
+
+      function startHeartLoop() {
+        if (rafId) return;
+        let t = 0;
+
+        function render() {
+          if (document.hidden) {
+            rafId = null;
+            return;
+          }
+          t += 0.026;
+          const idleActive = !sensorActive && !dragging && !mouseMoved;
+          const idleY = idleActive ? Math.sin(t) * 16 : 0;
+          const idleX = idleActive ? Math.cos(t * 0.8) * 7 : 0;
+
+          currentX += (targetX + idleX - currentX) * 0.1;
+          currentY += (targetY + idleY - currentY) * 0.1;
+
+          // Subtle organic heartbeat pulse
+          const pulse = 1 + Math.pow(Math.max(0, Math.sin(t * 2.4)), 6) * 0.045;
+
+          const tf = `rotateX(${currentX.toFixed(2)}deg) rotateY(${currentY.toFixed(2)}deg) scale3d(${pulse.toFixed(3)}, ${pulse.toFixed(3)}, 1)`;
+          heart3d.style.webkitTransform = tf;
+          heart3d.style.transform = tf;
+
+          if (heartOrbitRing) {
+            const ringTf = `rotateX(${(68 + currentX * 0.35).toFixed(1)}deg) rotateY(${(currentY * 0.45).toFixed(1)}deg) rotateZ(${(t * 24).toFixed(1)}deg)`;
+            heartOrbitRing.style.webkitTransform = ringTf;
+            heartOrbitRing.style.transform = ringTf;
+          }
+
+          if (heartOrbitRing2) {
+            const ring2Tf = `rotateX(${(-62 - currentX * 0.3).toFixed(1)}deg) rotateY(${(-currentY * 0.4).toFixed(1)}deg) rotateZ(${(-t * 18).toFixed(1)}deg)`;
+            heartOrbitRing2.style.webkitTransform = ring2Tf;
+            heartOrbitRing2.style.transform = ring2Tf;
+          }
+
+          if (dog3d) {
+            const dogRotY = Math.sin(t * 1.2) * 18 + currentY * 0.35 + dogSpinBonus;
+            const dogRotX = Math.cos(t) * 6 + currentX * 0.25;
+            const dogTf = `rotateX(${dogRotX.toFixed(2)}deg) rotateY(${dogRotY.toFixed(2)}deg)`;
+            dog3d.style.webkitTransform = dogTf;
+            dog3d.style.transform = dogTf;
+          }
+
+          rafId = requestAnimationFrame(render);
+        }
+
+        rafId = requestAnimationFrame(render);
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && !mainStage.classList.contains("hidden")) {
+          startHeartLoop();
+        }
+      });
+
+      /* ================= 6. 9 REASONS WITH HOLOGRAPHIC SCRATCH + APROBAT ================= */
+      const reasonsData = [
+        {
+          num: "01",
+          title: "Nu-s gelos",
+          desc: "Am încredere totală în tine. Nu te sufoc și nu fac scene — vreau doar să fii liniștită și fericită."
+        },
+        {
+          num: "02",
+          title: "Sunt funny",
+          desc: "Zero plictiseală cu mine. Știu mereu cum să te fac să râzi cu gura până la urechi, indiferent de zi."
+        },
+        {
+          num: "03",
+          title: "Te iubesc",
+          desc: "Te iubesc sincer și enorm, Meli. Fără jocuri, fără jumătăți de măsură — ești tot ce îmi doresc."
+        },
+        {
+          num: "04",
+          title: "Gândim la fel",
+          desc: "Suntem pe exact aceeași lungime de undă. Ne înțelegem din priviri și avem același vibe."
+        },
+        {
+          num: "05",
+          title: "Nu sunt lustful",
+          desc: "Te iubesc și te respect pentru sufletul și mintea ta, nu te privesc superficial."
+        },
+        {
+          num: "06",
+          title: "Îmi schimbi viețuca",
+          desc: "De când ești tu în viața mea, totul are mai mult sens și culoare. Mă faci un om mai bun zilnic."
+        },
+        {
+          num: "07",
+          title: "Caterincă afară",
+          desc: "Orice ieșire cu noi doi e 10/10. Facem caterincă maximă oriunde mergem și creăm cele mai tari amintiri."
+        },
+        {
+          num: "08",
+          title: "Romeo și Julieta",
+          desc: "Noi doi împotriva lumii — doar că povestea noastră are happy ending și mult mai multă iubire."
+        },
+        {
+          num: "09",
+          title: "Plajem împreună",
+          desc: "Vreau să stăm la soare, să ne relaxăm și să ne bucurăm de viață împreună, oriunde am pleca."
+        }
+      ];
+
+      const reasonsList = document.getElementById("reasons-list");
+      const approvedCounter = document.getElementById("approved-counter");
+      const allApprovedBanner = document.getElementById("all-approved-banner");
+      const scratchCanvases = [];
+
+      reasonsData.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "reason-item";
+        card.innerHTML = `
+          <div class="reason-inner">
+            <div class="reason-num">${item.num}</div>
+            <div class="reason-body">
+              <div class="reason-title">
+                <span>${item.title}</span>
+                <button type="button" class="approve-btn">APROBĂ</button>
+              </div>
+              <div class="reason-desc">${item.desc}</div>
+            </div>
+          </div>
+          <canvas class="scratch-canvas" data-num="${item.num}"></canvas>
+        `;
+
+        const approveBtn = card.querySelector(".approve-btn");
+        approveBtn.addEventListener("click", () => {
+          card.classList.toggle("approved");
+          const isApproved = card.classList.contains("approved");
+          approveBtn.textContent = isApproved ? "APROBAT ✓" : "APROBĂ";
+          const count = reasonsList.querySelectorAll(".reason-item.approved").length;
+          approvedCounter.textContent = `${count} / 9`;
+          if (count === 9) {
+            allApprovedBanner.classList.remove("hidden");
+          } else {
+            allApprovedBanner.classList.add("hidden");
+          }
+        });
+
+        reasonsList.appendChild(card);
+        scratchCanvases.push(card.querySelector(".scratch-canvas"));
+      });
+
+      function initAllScratchCanvases() {
+        scratchCanvases.forEach((canvas) => {
+          if (canvas.dataset.ready === "1") return;
+          const rect = canvas.parentElement.getBoundingClientRect();
+          const w = Math.max(260, Math.round(rect.width || 340));
+          const h = Math.max(76, Math.round(rect.height || 86));
+          canvas.width = w;
+          canvas.height = h;
+          canvas.dataset.ready = "1";
+
+          const ctx = canvas.getContext("2d");
+          const grad = ctx.createLinearGradient(0, 0, w, h);
+          grad.addColorStop(0, "#1a0e1b");
+          grad.addColorStop(0.35, "#7d1242");
+          grad.addColorStop(0.65, "#b3195d");
+          grad.addColorStop(1, "#180d19");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+
+          // Metallic holographic sheen stripes
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+          ctx.lineWidth = 2;
+          for (let x = -h; x < w + h; x += 13) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x + h, h);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "900 12px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(`MOTIVUL #${canvas.dataset.num} // RĂZUIEȘTE FOLIA ✨`, w / 2, h / 2);
+
+          let scratching = false;
+          let strokes = 0;
+
+          function scratchAt(clientX, clientY) {
+            const bounds = canvas.getBoundingClientRect();
+            const x = ((clientX - bounds.left) / bounds.width) * w;
+            const y = ((clientY - bounds.top) / bounds.height) * h;
+
+            ctx.globalCompositeOperation = "destination-out";
+            ctx.beginPath();
+            ctx.arc(x, y, 25, 0, Math.PI * 2);
+            ctx.fill();
+
+            strokes++;
+            if (strokes >= 15 && !canvas.classList.contains("cleared")) {
+              canvas.classList.add("cleared");
+              setTimeout(() => canvas.remove(), 480);
+            }
+          }
+
+          canvas.addEventListener("pointerdown", (e) => {
+            scratching = true;
+            scratchAt(e.clientX, e.clientY);
+          });
+
+          canvas.addEventListener("pointermove", (e) => {
+            if (!scratching) return;
+            scratchAt(e.clientX, e.clientY);
+          });
+
+          window.addEventListener("pointerup", () => {
+            scratching = false;
+          });
+        });
+      }
+
+      /* ================= 7. 10 THINGS I LOVE ABOUT HER ================= */
+      const tenThingsData = [
+        { num: "01", title: "Părul ei creț", sub: "Buclele tale perfecte pe care le ador la nebunie." },
+        { num: "02", title: "Ochii ei căprui", sub: "Cei mai calzi și frumoși ochi în care mă pierd mereu." },
+        { num: "03", title: "Că e prea amuzantă", sub: "Ai cel mai tare umor, râdem non-stop împreună." },
+        { num: "04", title: "Că e foarte frumoasă", sub: "Efectiv 10/10 din orice unghi, ireală." },
+        { num: "05", title: "Când zici „good boy”", sub: "Mommy știe exact cum să mă facă să zâmbesc instant." },
+        { num: "06", title: "Zâmbetul tău", sub: "Îmi repară orice zi proastă dintr-o secundă." },
+        { num: "07", title: "Mintea și vibe-ul tău", sub: "Gândim la fel și ne înțelegem fără cuvinte." },
+        { num: "08", title: "Vocea ta", sub: "Aș putea să te ascult vorbind ore în șir." },
+        { num: "09", title: "Sufletul tău bun", sub: "Ești dulce, atentă și ai o inimă de aur." },
+        { num: "10", title: "Că ești TU", sub: "100% autentică, exact fata pe care mi-am dorit-o." }
+      ];
+
+      const tenGrid = document.getElementById("ten-grid");
+      const tenCounter = document.getElementById("ten-counter");
+
+      tenThingsData.forEach((item) => {
+        const chip = document.createElement("div");
+        chip.className = "love-chip liked";
+        chip.innerHTML = `
+          <div class="chip-top">
+            <span>#${item.num}</span>
+            <span>🩷</span>
+          </div>
+          <div class="chip-title">${item.title}</div>
+          <div class="chip-sub">${item.sub}</div>
+        `;
+        chip.addEventListener("click", () => {
+          chip.classList.toggle("liked");
+          chip.querySelector(".chip-top span:last-child").textContent =
+            chip.classList.contains("liked") ? "🩷" : "🖤";
+          const likedCount = tenGrid.querySelectorAll(".love-chip.liked").length;
+          tenCounter.textContent = `${likedCount} / 10 🩷`;
+        });
+        tenGrid.appendChild(chip);
+      });
+
+      /* ================= 8. 3D GRILL -> FARFURIE -> ȘPRIȚ -> GREEN SCREEN ================= */
+      const grillCard = document.getElementById("grill-card");
+      const grillCardTitle = document.getElementById("grill-card-title");
+      const phaseGrill = document.getElementById("phase-grill");
+      const phaseSpritz = document.getElementById("phase-spritz");
+      const phaseGreen = document.getElementById("phase-green");
+
+      const rawTray = document.getElementById("raw-tray");
+      const cookedTray = document.getElementById("cooked-tray");
+      const rawCountEl = document.getElementById("raw-count");
+      const cookedCountEl = document.getElementById("cooked-count");
+      const grillSlots = Array.from(document.querySelectorAll(".grill-slot"));
+      const grillBanner = document.getElementById("grill-banner");
+      const smokeLayer = document.getElementById("smoke-layer");
+      const grillSoundBtn = document.getElementById("grill-sound-btn");
+      const grillResetBtn = document.getElementById("grill-reset-btn");
+
+      const spritzGlass = document.getElementById("spritz-glass");
+      const liquidWine = document.getElementById("liquid-wine");
+      const liquidCola = document.getElementById("liquid-cola");
+      const winePctEl = document.getElementById("wine-pct");
+      const colaPctEl = document.getElementById("cola-pct");
+      const btnPourWine = document.getElementById("btn-pour-wine");
+      const btnPourCola = document.getElementById("btn-pour-cola");
+
+      let soundEnabled = true;
+      let audioCtx = null;
+      let sizzleGain = null;
+      let winePct = 0;
+      let colaPct = 0;
+      let spritzTransitioned = false;
+
+      function initSizzleAudio() {
+        if (audioCtx) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioCtx = new AudioContextClass();
+
+        const bufferSize = audioCtx.sampleRate * 2;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+        noise.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = 3400;
+        filter.Q.value = 0.8;
+
+        sizzleGain = audioCtx.createGain();
+        sizzleGain.gain.value = 0;
+
+        noise.connect(filter);
+        filter.connect(sizzleGain);
+        sizzleGain.connect(audioCtx.destination);
+        noise.start();
+      }
+
+      function updateSizzleVolume(activeMiciCount) {
+        if (!audioCtx || !sizzleGain) return;
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        const targetVol =
+          soundEnabled && activeMiciCount > 0 ? Math.min(0.055, activeMiciCount * 0.016) : 0;
+        sizzleGain.gain.setTargetAtTime(targetVol, audioCtx.currentTime, 0.12);
+      }
+
+      grillSoundBtn.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        grillSoundBtn.textContent = soundEnabled ? "SUNET: ON" : "SUNET: OFF";
+        const activeCount = miciState.filter((m) => m.location === "grill").length;
+        updateSizzleVolume(activeCount);
+      });
+
+      let miciState = [];
+      let cookTimer = null;
+
+      function getMicFaceStyle(cookLevel) {
+        if (cookLevel < 28) {
+          return `linear-gradient(180deg, #e37b88 0%, #b84958 65%, #822b37 100%)`;
+        } else if (cookLevel < 65) {
+          return `
+            repeating-linear-gradient(90deg, transparent 0px, transparent 12px, rgba(45, 16, 8, 0.45) 12px, rgba(45, 16, 8, 0.45) 16px),
+            linear-gradient(180deg, #b5573c 0%, #873923 65%, #592213 100%)
+          `;
+        } else if (cookLevel <= 105) {
+          return `
+            repeating-linear-gradient(90deg, transparent 0px, transparent 11px, rgba(18, 6, 2, 0.85) 11px, rgba(18, 6, 2, 0.85) 15px),
+            linear-gradient(180deg, #7a361a 0%, #4d1f0c 65%, #2b0f05 100%)
+          `;
+        } else {
+          return `linear-gradient(180deg, #291814 0%, #140b09 70%, #080403 100%)`;
+        }
+      }
+
+      function isMicDone(m) {
+        return m.cookTop >= 65 && m.cookBottom >= 65;
+      }
+
+      function spawnSmoke(slotIndex) {
+        if (smokeLayer.childElementCount > 10) return;
+        const puff = document.createElement("div");
+        puff.className = "smoke-puff";
+        const leftPositions = ["34%", "58%", "32%", "56%"];
+        const topPositions = ["42%", "40%", "54%", "52%"];
+        puff.style.left = leftPositions[slotIndex] || "45%";
+        puff.style.top = topPositions[slotIndex] || "48%";
+        smokeLayer.appendChild(puff);
+        setTimeout(() => puff.remove(), 2200);
+      }
+
+      function triggerSpritzPhase() {
+        if (spritzTransitioned) return;
+        spritzTransitioned = true;
+        updateSizzleVolume(0);
+
+        grillBanner.innerHTML = "Toți micii sunt pe farfurie! Pregătim paharul de șpriț...";
+        setTimeout(() => {
+          phaseGrill.classList.add("fade-out");
+          setTimeout(() => {
+            phaseGrill.classList.add("hidden");
+            phaseGrill.classList.remove("fade-out");
+            phaseSpritz.classList.remove("hidden");
+            grillCardTitle.textContent = "[ ȘPRIȚUL LU' MAMI // VIN + COLA ]";
+          }, 550);
+        }, 700);
+      }
+
+      function renderGrillUI() {
+        rawTray.innerHTML = "";
+        const mustard = cookedTray.querySelector(".mustard-blob");
+        cookedTray.innerHTML = "";
+        if (mustard) cookedTray.appendChild(mustard);
+
+        grillSlots.forEach((slotEl) => (slotEl.innerHTML = ""));
+
+        let rawCount = 0;
+        let cookedCount = 0;
+        let grillCount = 0;
+
+        miciState.forEach((m) => {
+          if (m.location === "raw") {
+            rawCount++;
+            const pill = document.createElement("div");
+            pill.className = "tray-mic raw";
+            pill.addEventListener("click", () => placeMicOnGrill(m.id));
+            rawTray.appendChild(pill);
+          } else if (m.location === "cooked") {
+            cookedCount++;
+            const pill = document.createElement("div");
+            pill.className = "tray-mic cooked";
+            cookedTray.insertBefore(pill, mustard || null);
+          } else if (m.location === "grill" && m.slot !== null) {
+            grillCount++;
+            const slotEl = grillSlots[m.slot];
+            const micEl = document.createElement("div");
+            micEl.className = "mic-3d" + (m.side === "bottom" ? " flipped" : "");
+
+            const core = document.createElement("div");
+            core.className = "mic-layer mic-core";
+
+            const topFace = document.createElement("div");
+            topFace.className = "mic-layer mic-face-top";
+            topFace.style.background = getMicFaceStyle(m.cookTop);
+
+            const bottomFace = document.createElement("div");
+            bottomFace.className = "mic-layer mic-face-bottom";
+            bottomFace.style.background = getMicFaceStyle(m.cookBottom);
+
+            const hud = document.createElement("div");
+            hud.className = "mic-hud";
+            updateMicHudText(m, hud);
+
+            micEl.appendChild(core);
+            micEl.appendChild(topFace);
+            micEl.appendChild(bottomFace);
+            slotEl.appendChild(micEl);
+            slotEl.appendChild(hud);
+
+            micEl.addEventListener("click", () => handleGrillMicTap(m.id, micEl));
+          }
+        });
+
+        rawCountEl.textContent = rawCount;
+        cookedCountEl.textContent = cookedCount;
+        updateSizzleVolume(grillCount);
+
+        if (cookedCount === 4) {
+          triggerSpritzPhase();
+        } else if (grillCount > 0) {
+          grillBanner.textContent =
+            "Sfârâie! Apasă pe mic să-l întorci în 3D, apoi pune-l pe farfurie când e gata!";
+        } else if (rawCount > 0) {
+          grillBanner.textContent = "Apasă pe un mic crud ca să-l pui pe grătar!";
+        }
+      }
+
+      function updateMicHudText(m, hudEl) {
+        const downSide = m.side === "top" ? m.cookBottom : m.cookTop;
+        const upSide = m.side === "top" ? m.cookTop : m.cookBottom;
+
+        if (isMicDone(m)) {
+          hudEl.textContent = "PUNE PE FARFURIE 🍽️";
+          hudEl.style.borderColor = "#ffcc33";
+          hudEl.style.color = "#ffcc33";
+        } else if (downSide >= 65 && upSide < 65) {
+          hudEl.textContent = "ÎNTOARCE-L! 🔄";
+          hudEl.style.borderColor = "#ff66a6";
+          hudEl.style.color = "#ff66a6";
+        } else {
+          const avg = Math.min(100, Math.round((m.cookTop + m.cookBottom) / 2));
+          hudEl.textContent = `SE FACE ${avg}%`;
+          hudEl.style.borderColor = "rgba(255,23,116,0.45)";
+          hudEl.style.color = "#f8eff3";
+        }
+      }
+
+      function placeMicOnGrill(micId) {
+        initSizzleAudio();
+        const usedSlots = new Set(
+          miciState.filter((m) => m.location === "grill").map((m) => m.slot)
+        );
+        let freeSlot = null;
+        for (let i = 0; i < 4; i++) {
+          if (!usedSlots.has(i)) {
+            freeSlot = i;
+            break;
+          }
+        }
+        if (freeSlot === null) return;
+
+        const mic = miciState.find((m) => m.id === micId);
+        if (!mic) return;
+        mic.location = "grill";
+        mic.slot = freeSlot;
+        mic.side = "top";
+
+        spawnSmoke(freeSlot);
+        renderGrillUI();
+        startCookLoop();
+      }
+
+      function handleGrillMicTap(micId, micEl) {
+        initSizzleAudio();
+        const mic = miciState.find((m) => m.id === micId);
+        if (!mic || mic.location !== "grill") return;
+
+        if (isMicDone(mic)) {
+          mic.location = "cooked";
+          mic.slot = null;
+          renderGrillUI();
+          return;
+        }
+
+        mic.side = mic.side === "top" ? "bottom" : "top";
+        spawnSmoke(mic.slot);
+
+        micEl.classList.add("flip-hop");
+        setTimeout(() => {
+          micEl.classList.remove("flip-hop");
+          micEl.classList.toggle("flipped", mic.side === "bottom");
+          const slotEl = grillSlots[mic.slot];
+          const hudEl = slotEl ? slotEl.querySelector(".mic-hud") : null;
+          if (hudEl) updateMicHudText(mic, hudEl);
+        }, 170);
+      }
+
+      function startCookLoop() {
+        if (cookTimer) return;
+        cookTimer = setInterval(() => {
+          if (document.hidden) return;
+          const grilling = miciState.filter((m) => m.location === "grill");
+          if (grilling.length === 0) {
+            clearInterval(cookTimer);
+            cookTimer = null;
+            updateSizzleVolume(0);
+            return;
+          }
+
+          grilling.forEach((m) => {
+            if (m.side === "top") {
+              m.cookBottom = Math.min(115, m.cookBottom + 4.8);
+              m.cookTop = Math.min(115, m.cookTop + 0.7);
+            } else {
+              m.cookTop = Math.min(115, m.cookTop + 4.8);
+              m.cookBottom = Math.min(115, m.cookBottom + 0.7);
+            }
+
+            const slotEl = grillSlots[m.slot];
+            if (slotEl) {
+              const topFace = slotEl.querySelector(".mic-face-top");
+              const bottomFace = slotEl.querySelector(".mic-face-bottom");
+              const hudEl = slotEl.querySelector(".mic-hud");
+              if (topFace) topFace.style.background = getMicFaceStyle(m.cookTop);
+              if (bottomFace) bottomFace.style.background = getMicFaceStyle(m.cookBottom);
+              if (hudEl) updateMicHudText(m, hudEl);
+            }
+
+            if (Math.random() < 0.35) {
+              spawnSmoke(m.slot);
+            }
+          });
+        }, 280);
+      }
+
+      function spawnFizzBubbles() {
+        for (let i = 0; i < 6; i++) {
+          const b = document.createElement("div");
+          b.className = "fizz-bubble";
+          b.style.left = `${14 + Math.random() * 82}px`;
+          b.style.animationDelay = `${i * 0.08}s`;
+          spritzGlass.appendChild(b);
+          setTimeout(() => b.remove(), 1300);
+        }
+      }
+
+      function updateSpritzGlass() {
+        const totalHeight = Math.min(92, winePct + colaPct);
+        liquidWine.style.height = `${winePct}%`;
+        liquidCola.style.height = `${totalHeight}%`;
+        winePctEl.textContent = winePct;
+        colaPctEl.textContent = colaPct;
+        spawnFizzBubbles();
+
+        if (winePct >= 40 && colaPct >= 40) {
+          setTimeout(() => {
+            phaseSpritz.classList.add("hidden");
+            phaseGreen.classList.remove("hidden");
+            grillCard.classList.add("green-ready");
+            grillCardTitle.textContent = "[ MISIUNE COMPLETĂ // GRĂTAR & ȘPRIȚ ]";
+            grillCardTitle.style.color = "#00e676";
+          }, 550);
+        }
+      }
+
+      btnPourWine.addEventListener("click", () => {
+        if (winePct < 50) {
+          winePct = Math.min(50, winePct + 25);
+          updateSpritzGlass();
+        }
+      });
+
+      btnPourCola.addEventListener("click", () => {
+        if (colaPct < 50) {
+          colaPct = Math.min(50, colaPct + 25);
+          updateSpritzGlass();
+        }
+      });
+
+      function resetGrill() {
+        spritzTransitioned = false;
+        winePct = 0;
+        colaPct = 0;
+        liquidWine.style.height = "0%";
+        liquidCola.style.height = "0%";
+        winePctEl.textContent = "0";
+        colaPctEl.textContent = "0";
+
+        grillCard.classList.remove("green-ready");
+        grillCardTitle.textContent = "[ GAME-01 // ȘPRIȚUL LU' MAMI ]";
+        grillCardTitle.style.color = "";
+
+        phaseSpritz.classList.add("hidden");
+        phaseGreen.classList.add("hidden");
+        phaseGrill.classList.remove("hidden");
+
+        miciState = [
+          { id: 1, location: "raw", slot: null, side: "top", cookTop: 0, cookBottom: 0 },
+          { id: 2, location: "raw", slot: null, side: "top", cookTop: 0, cookBottom: 0 },
+          { id: 3, location: "raw", slot: null, side: "top", cookTop: 0, cookBottom: 0 },
+          { id: 4, location: "raw", slot: null, side: "top", cookTop: 0, cookBottom: 0 }
+        ];
+        renderGrillUI();
+      }
+
+      grillResetBtn.addEventListener("click", resetGrill);
+      resetGrill();
+
+      /* ================= 9. MINI-GAME 2: GOOD BOY METER + RANK ================= */
+      const gbMeterFill = document.getElementById("gb-meter-fill");
+      const gbPctEl = document.getElementById("gb-pct");
+      const gbRankLabel = document.getElementById("gb-rank-label");
+      const gbCommandEl = document.getElementById("gb-command");
+      const gbReplyEl = document.getElementById("gb-reply");
+      let gbLevel = 20;
+
+      const gbResponses = {
+        pat: {
+          cmd: "Mommy îl mângâie pe cap 🩷",
+          reply: "Good boy fericit instant! +20% ascultare!"
+        },
+        praise: {
+          cmd: "Mommy îi spune: „Good boy!” 👑",
+          reply: "M-am topit complet, fac orice zici tu, mommy!"
+        },
+        kiss: {
+          cmd: "Mommy îi dă un pupic dulce 💋",
+          reply: "Inima mea a luat-o razna! +20% iubire!"
+        },
+        snack: {
+          cmd: "Mommy promite grătar și șpriț 🥩",
+          reply: "Cel mai cuminte good boy din univers!"
+        }
+      };
+
+      function getGoodBoyRank(lvl) {
+        if (lvl >= 100) return "SUPREME GOOD BOY AL LUI MELI 👑🩷";
+        if (lvl >= 80) return "ALPHA LOIAL 🖤";
+        if (lvl >= 60) return "CUMINTE RĂU ✨";
+        if (lvl >= 40) return "GOOD BOY IN TRAINING 🐕";
+        return "JUNIOR PUPPY 🐾";
+      }
+
+      document.querySelectorAll("[data-gb]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const type = btn.getAttribute("data-gb");
+          const info = gbResponses[type];
+          gbLevel = Math.min(100, gbLevel + 20);
+          gbMeterFill.style.width = `${gbLevel}%`;
+          gbPctEl.textContent = `${gbLevel}%`;
+          gbRankLabel.textContent = getGoodBoyRank(gbLevel);
+          gbCommandEl.textContent = info.cmd;
+          gbReplyEl.textContent =
+            gbLevel === 100
+              ? "100% GOOD BOY CERTIFICAT PENTRU MELI! 🖤🩷"
+              : info.reply;
+        });
+      });
+
+      /* ================= 10. MINI-GAME 3: EU VS GOLDEN RETRIEVER 3D ================= */
+      const dogDiffForm = document.getElementById("dog-diff-form");
+      const dogDiffInput = document.getElementById("dog-diff-input");
+      const diffRevealBox = document.getElementById("diff-reveal-box");
+      const dogTouchArea = document.getElementById("dog-touch-area");
+      const dogBarkBubble = document.getElementById("dog-bark-bubble");
+      let barkTimeout = null;
+
+      dogTouchArea.addEventListener("click", () => {
+        dogSpinBonus += 360;
+        dogBarkBubble.classList.add("pop");
+        clearTimeout(barkTimeout);
+        barkTimeout = setTimeout(() => dogBarkBubble.classList.remove("pop"), 950);
+      });
+
+      dogDiffForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        dogDiffInput.blur();
+        dogSpinBonus += 360;
+        dogBarkBubble.classList.add("pop");
+        clearTimeout(barkTimeout);
+        barkTimeout = setTimeout(() => dogBarkBubble.classList.remove("pop"), 1200);
+
+        diffRevealBox.classList.remove("hidden");
+        requestAnimationFrame(() => {
+          diffRevealBox.classList.add("shown");
+        });
+      });
+
+      /* ================= 11. FINAL PROPOSAL BUTTONS & CELEBRATION ================= */
+      const btnYes = document.getElementById("btn-yes");
+      const btnNo = document.getElementById("btn-no");
+      const proposalActions = document.getElementById("proposal-actions");
+      const acceptedBadge = document.getElementById("accepted-badge");
+
+      const noPhrases = [
+        "Eroare 404 😈",
+        "Sigur nu, mommy?",
+        "Mai încearcă 🩷",
+        "Buton stricat!",
+        "Apasă pe DA 🖤"
+      ];
+      let noIndex = 0;
+
+      function dodgeNoButton(e) {
+        if (e) e.preventDefault();
+        const offsetX = (Math.random() > 0.5 ? 1 : -1) * (35 + Math.random() * 45);
+        const offsetY = (Math.random() > 0.5 ? 1 : -1) * (14 + Math.random() * 20);
+        btnNo.style.transform = `translate3d(${offsetX.toFixed(0)}px, ${offsetY.toFixed(0)}px, 0)`;
+        btnNo.textContent = noPhrases[noIndex % noPhrases.length];
+        noIndex++;
+      }
+
+      btnNo.addEventListener("pointerdown", dodgeNoButton);
+      btnNo.addEventListener("mouseenter", dodgeNoButton);
+
+      function launchHeartBurst() {
+        const icons = ["🩷", "🖤", "✨", "💖", "👑"];
+        for (let i = 0; i < 28; i++) {
+          const el = document.createElement("div");
+          el.className = "burst-heart";
+          el.textContent = icons[i % icons.length];
+          el.style.left = `${10 + Math.random() * 80}%`;
+          el.style.top = `${52 + Math.random() * 30}%`;
+          el.style.setProperty("--dx", `${(Math.random() - 0.5) * 210}px`);
+          el.style.setProperty("--dy", `${-150 - Math.random() * 240}px`);
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 2350);
+        }
+      }
+
+      btnYes.addEventListener("click", () => {
+        proposalActions.classList.add("hidden");
+        acceptedBadge.classList.remove("hidden");
+        targetX = 0;
+        targetY = 360;
+        launchHeartBurst();
+      });
+    })();
+  </script>
+</body>
+</html>
